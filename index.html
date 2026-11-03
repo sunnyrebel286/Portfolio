@@ -22,11 +22,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='43' fill='%23d8b98a' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme-init.js"></script>
 </head>
 <body>
+<div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="Sani Kumar home"><span class="brand-mark">SK</span><span>Sani Kumar</span></a>
@@ -34,7 +35,7 @@
     <span></span><span></span>
   </button>
   <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#code-showcase">Architecture</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
   <div class="header-actions">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
@@ -44,14 +45,44 @@
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-content">
-      <p class="eyebrow eyebrow--light">BACKEND DEVELOPER</p>
+      <div class="status-badge" aria-label="Status: Available for opportunities">
+        <span class="status-dot"></span>
+        <span class="status-text">Available for Opportunities</span>
+      </div>
+      <p class="eyebrow eyebrow--light">BACKEND DEVELOPER &amp; ARCHITECT</p>
       <h1 id="hero-title">Sani <span>Kumar</span></h1>
-      <p class="hero-role">C# <span>·</span> .NET <span>·</span> REST APIs</p>
-      <p class="hero-intro">I build backend applications and APIs with C# and .NET, focusing on reliable software, thoughtful data design, and maintainable code.</p>
+      <p class="hero-role">C# <span>·</span> .NET <span>·</span> <span class="typewriter" id="typewriter-text" data-words='["ASP.NET Core Web APIs", "REST APIs & Architecture", "Database & Query Optimization", "Entity Framework Core"]'>ASP.NET Core Web APIs</span><span class="cursor-blink" aria-hidden="true">|</span></p>
+      <p class="hero-intro">I build resilient, high-performance backend applications and APIs with C# and .NET, focusing on dependable distributed architectures, thoughtful database schemas, and clean maintainable code.</p>
       <div class="hero-actions">
         <a class="button button--primary" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
         <a class="button button--outline" href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
+        <button class="button button--ghost copy-email-btn" type="button" data-email="sunnyrebel286@gmail.com" aria-label="Copy email address to clipboard">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Email</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">1.5+</span>
+          <span class="stat-label">Years Hands-on</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-number">Live</span>
+          <span class="stat-label">Production APIs</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-number">8.23</span>
+          <span class="stat-label">MCA CGPA (NIET)</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-number">C# · .NET</span>
+          <span class="stat-label">Core Focus</span>
+        </div>
       </div>
       <div class="hero-socials">
         <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">GH</span> GitHub</a>
@@ -62,6 +93,14 @@
     <div class="hero-portrait-wrap">
       <figure class="portrait-frame">
         <img class="hero-portrait" src="assets/images/profile.jpg" width="634" height="783" alt="Portrait of Sani Kumar" fetchpriority="high" decoding="async">
+        <div class="floating-tech-badge floating-tech-badge--csharp" aria-hidden="true">
+          <span class="tech-badge-icon">⚡</span>
+          <span>C# &amp; .NET Core</span>
+        </div>
+        <div class="floating-tech-badge floating-tech-badge--db" aria-hidden="true">
+          <span class="tech-badge-icon">🗄️</span>
+          <span>SQL &amp; EF Core</span>
+        </div>
       </figure>
     </div>
   </section>
@@ -70,11 +109,42 @@
     <div class="about-layout">
       <div class="about-intro">
         <div class="section-label"><span></span> ABOUT ME</div>
-        <h2 id="about-title">Curious about the choices behind dependable software.</h2>
+        <h2 id="about-title">Architecting systems that are dependable, readable, and built to scale.</h2>
+        <div class="about-meta-pill">
+          <span>Backend Engineer</span>
+          <span>·</span>
+          <span>C# &amp; .NET Focus</span>
+        </div>
       </div>
       <div class="about-copy">
-        <p>I’m drawn to how an application’s parts fit together: the behavior an API promises, the way data is organized, and how an implementation can stay understandable as it changes.</p>
-        <p>Practical projects give me room to keep learning and work through problems directly. I value clear, maintainable code and straightforward solutions that fit the application.</p>
+        <p class="lead-text">My focus is on how systems operate beneath the surface: the contract an API promises, how data transactions are secured, and how code remains maintainable as a product grows.</p>
+        <p>From owning backend architecture for production platforms like TypeSider to building custom desktop and web solutions, I enjoy tackling architectural challenges through clean code and database discipline.</p>
+        
+        <div class="engineering-principles">
+          <h3 class="principles-title">How I Think About Engineering</h3>
+          <div class="principles-grid">
+            <div class="principle-card">
+              <span class="principle-number">01</span>
+              <h4>Contract-First API Design</h4>
+              <p>Predictable endpoints, explicit DTOs, consistent HTTP responses, and defensive input validation.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-number">02</span>
+              <h4>Data &amp; Query Discipline</h4>
+              <p>Normalized relational schemas, thoughtful indexing, and optimized queries with EF Core and SQL.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-number">03</span>
+              <h4>Maintainable Architecture</h4>
+              <p>Clear separation of concerns, dependency injection, and decoupled domain logic that survives iteration.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-number">04</span>
+              <h4>Continuous Improvement</h4>
+              <p>Dedicated to learning advanced algorithms, distributed system patterns, and performance tuning.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -85,8 +155,16 @@
       <h2 id="skills-title">Technical Toolkit</h2>
       <p>A practical toolkit across backend, data, web, and desktop development.</p>
     </div>
+    <div class="skills-filter-nav" role="tablist" aria-label="Filter skill categories">
+      <button class="skills-filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Tools</button>
+      <button class="skills-filter-btn" type="button" role="tab" aria-selected="false" data-filter="backend">Backend &amp; .NET</button>
+      <button class="skills-filter-btn" type="button" role="tab" aria-selected="false" data-filter="languages">Languages</button>
+      <button class="skills-filter-btn" type="button" role="tab" aria-selected="false" data-filter="databases">Databases</button>
+      <button class="skills-filter-btn" type="button" role="tab" aria-selected="false" data-filter="frontend">Frontend &amp; Desktop</button>
+      <button class="skills-filter-btn" type="button" role="tab" aria-selected="false" data-filter="tools">Dev Tools</button>
+    </div>
     <div class="toolkit-grid">
-      <article class="toolkit-group toolkit-group--featured">
+      <article class="toolkit-group toolkit-group--featured" data-category="backend">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">01</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"></rect><rect x="4" y="14" width="16" height="6" rx="1.5"></rect><path d="M8 7h.01M12 7h5M8 17h.01M12 17h5"></path></svg>
@@ -94,7 +172,7 @@
         </div>
         <ul class="toolkit-list"><li>.NET</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>REST APIs</li><li>Entity Framework Core</li></ul>
       </article>
-      <article class="toolkit-group toolkit-group--programming">
+      <article class="toolkit-group toolkit-group--programming" data-category="languages">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">02</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14"></path></svg>
@@ -102,7 +180,7 @@
         </div>
         <ul class="toolkit-list"><li>C#</li><li>Java</li><li>C++</li><li>JavaScript</li></ul>
       </article>
-      <article class="toolkit-group toolkit-group--databases">
+      <article class="toolkit-group toolkit-group--databases" data-category="databases">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">03</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
@@ -110,7 +188,7 @@
         </div>
         <ul class="toolkit-list"><li>SQL Server</li><li>MySQL</li><li>SQL</li><li>PostgreSQL</li></ul>
       </article>
-      <article class="toolkit-group toolkit-group--frontend">
+      <article class="toolkit-group toolkit-group--frontend" data-category="frontend">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">04</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8m-4-3v3M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg>
@@ -118,7 +196,7 @@
         </div>
         <ul class="toolkit-list"><li>React</li><li>HTML5</li><li>CSS3</li></ul>
       </article>
-      <article class="toolkit-group toolkit-group--desktop">
+      <article class="toolkit-group toolkit-group--desktop" data-category="frontend">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">05</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4M7 8h10"></path></svg>
@@ -126,7 +204,7 @@
         </div>
         <ul class="toolkit-list"><li>.NET Framework</li><li>WPF</li><li>WinForms</li></ul>
       </article>
-      <article class="toolkit-group toolkit-group--tools">
+      <article class="toolkit-group toolkit-group--tools" data-category="tools">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">06</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
@@ -134,6 +212,162 @@
         </div>
         <ul class="toolkit-list"><li>Git</li><li>GitHub</li><li>VS Code</li><li>PyCharm</li><li>IntelliJ</li></ul>
       </article>
+    </div>
+  </section>
+
+  <section class="section code-showcase-section" id="code-showcase" aria-labelledby="showcase-title">
+    <div class="section-heading-row">
+      <div>
+        <div class="section-label"><span></span> BACKEND ARCHITECTURE</div>
+        <h2 id="showcase-title">Inside the Backend</h2>
+        <p>Clean patterns, robust APIs, and optimized query strategies in action.</p>
+      </div>
+      <div class="showcase-badge-wrap">
+        <span class="code-badge">Anonymized Architecture Pattern</span>
+      </div>
+    </div>
+    
+    <div class="architecture-flow-diagram" aria-label="Backend Request Pipeline Flow">
+      <div class="flow-step">
+        <span class="flow-badge">CLIENT</span>
+        <strong>HTTP Request</strong>
+        <span class="flow-meta">GET /api/v1/rewards</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <span class="flow-badge">ROUTING</span>
+        <strong>Controller Layer</strong>
+        <span class="flow-meta">DTO Validation &amp; Auth</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <span class="flow-badge">BUSINESS</span>
+        <strong>Service Layer</strong>
+        <span class="flow-meta">LINQ &amp; Business Rules</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <span class="flow-badge">DATABASE</span>
+        <strong>EF Core &amp; SQL</strong>
+        <span class="flow-meta">Index Seek &amp; Aggregate</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step flow-step--success">
+        <span class="flow-badge">RESPONSE</span>
+        <strong>HTTP 200 OK</strong>
+        <span class="flow-meta">Serialized JSON DTO</span>
+      </div>
+    </div>
+
+    <div class="code-terminal-card">
+      <div class="terminal-header">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <div class="terminal-tabs" role="tablist" aria-label="Code showcase files">
+          <button class="terminal-tab is-active" type="button" role="tab" aria-selected="true" data-tab="controller">RewardsController.cs</button>
+          <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-tab="service">EligibilityService.cs</button>
+          <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-tab="database">Optimization.sql</button>
+        </div>
+        <div class="terminal-actions">
+          <button class="terminal-action-btn" id="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="copy-code-text">Copy</span>
+          </button>
+        </div>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-pane is-active" data-pane="controller">
+          <pre class="code-block"><code><span class="c-comment">// ASP.NET Core Web API - Clean Controller Pattern</span>
+<span class="c-attr">[ApiController]</span>
+<span class="c-attr">[Route("api/v1/[controller]")]</span>
+<span class="c-keyword">public class</span> <span class="c-type">RewardsController</span> : <span class="c-type">ControllerBase</span>
+{
+    <span class="c-keyword">private readonly</span> <span class="c-type">IRewardService</span> <span class="c-var">_rewardService</span>;
+    <span class="c-keyword">private readonly</span> <span class="c-type">ILogger&lt;RewardsController&gt;</span> <span class="c-var">_logger</span>;
+
+    <span class="c-keyword">public</span> <span class="c-func">RewardsController</span>(<span class="c-type">IRewardService</span> rewardService, <span class="c-type">ILogger&lt;RewardsController&gt;</span> logger)
+    {
+        <span class="c-var">_rewardService</span> = rewardService;
+        <span class="c-var">_logger</span> = logger;
+    }
+
+    <span class="c-attr">[HttpGet("eligibility/{userId:guid}")]</span>
+    <span class="c-attr">[ProducesResponseType(typeof(RewardEligibilityDto), StatusCodes.Status200OK)]</span>
+    <span class="c-keyword">public async</span> <span class="c-type">Task&lt;IActionResult&gt;</span> <span class="c-func">CheckEligibility</span>(<span class="c-type">Guid</span> userId)
+    {
+        <span class="c-keyword">var</span> result = <span class="c-keyword">await</span> <span class="c-var">_rewardService</span>.<span class="c-func">EvaluateEligibilityAsync</span>(userId);
+        <span class="c-keyword">return</span> <span class="c-func">Ok</span>(result);
+    }
+}</code></pre>
+        </div>
+        <div class="terminal-pane" data-pane="service">
+          <pre class="code-block"><code><span class="c-comment">// Business Layer with EF Core &amp; Async LINQ</span>
+<span class="c-keyword">public class</span> <span class="c-type">EligibilityService</span> : <span class="c-type">IRewardService</span>
+{
+    <span class="c-keyword">private readonly</span> <span class="c-type">AppDbContext</span> <span class="c-var">_context</span>;
+
+    <span class="c-keyword">public async</span> <span class="c-type">Task&lt;RewardEligibilityDto&gt;</span> <span class="c-func">EvaluateEligibilityAsync</span>(<span class="c-type">Guid</span> userId)
+    {
+        <span class="c-keyword">var</span> cutoff = <span class="c-type">DateTime</span>.UtcNow.<span class="c-func">AddDays</span>(-30);
+
+        <span class="c-keyword">var</span> activeCards = <span class="c-keyword">await</span> <span class="c-var">_context</span>.GiftCards
+            .<span class="c-func">AsNoTracking</span>()
+            .<span class="c-func">Where</span>(c =&gt; c.UserId == userId &amp;&amp; c.IssuedAt &gt;= cutoff &amp;&amp; !c.IsExpired)
+            .<span class="c-func">OrderByDescending</span>(c =&gt; c.IssuedAt)
+            .<span class="c-func">ToListAsync</span>();
+
+        <span class="c-keyword">return new</span> <span class="c-type">RewardEligibilityDto</span>(
+            UserId: userId,
+            IsEligible: activeCards.Count &gt; 0,
+            ActiveCardsCount: activeCards.Count,
+            Tier: activeCards.Count &gt;= 5 ? <span class="c-string">"VIP Gold"</span> : <span class="c-string">"Standard"</span>
+        );
+    }
+}</code></pre>
+        </div>
+        <div class="terminal-pane" data-pane="database">
+          <pre class="code-block"><code><span class="c-comment">-- Database Optimization: Composite Indexing &amp; Query Tuning</span>
+<span class="c-keyword">CREATE NONCLUSTERED INDEX</span> <span class="c-type">IX_GiftCards_UserId_Expiry</span>
+<span class="c-keyword">ON</span> dbo.GiftCards (UserId, IsExpired)
+<span class="c-keyword">INCLUDE</span> (CardValue, IssuedAt, ExpiryDate);
+
+<span class="c-comment">-- High-speed aggregation query with index seek</span>
+<span class="c-keyword">SELECT</span> 
+    UserId,
+    <span class="c-func">COUNT</span>(CardId) <span class="c-keyword">AS</span> ActiveCardCount,
+    <span class="c-func">SUM</span>(CardValue) <span class="c-keyword">AS</span> TotalRewardBalance
+<span class="c-keyword">FROM</span> dbo.GiftCards
+<span class="c-keyword">WHERE</span> UserId = @UserId <span class="c-keyword">AND</span> IsExpired = 0 <span class="c-keyword">AND</span> ExpiryDate &gt; <span class="c-func">GETUTCDATE</span>()
+<span class="c-keyword">GROUP BY</span> UserId;</code></pre>
+        </div>
+      </div>
+      <div class="terminal-footer">
+        <div class="terminal-status">
+          <span class="terminal-status-light"></span>
+          <span>ASP.NET Core 8.0 · EF Core · SQL Server</span>
+        </div>
+        <button class="terminal-run-btn" id="run-api-test-btn" type="button">
+          <span>⚡ Run Architecture Simulation</span>
+        </button>
+      </div>
+      <div class="terminal-output" id="terminal-api-output" hidden>
+        <div class="output-header">
+          <span class="output-status-pill">HTTP 200 OK</span>
+          <span class="output-time">Local Simulation · Sample Response</span>
+        </div>
+        <pre class="output-json"><code>{
+  <span class="json-key">"status"</span>: <span class="json-number">200</span>,
+  <span class="json-key">"userId"</span>: <span class="json-string">"9f8a32b1-d410-482a-bc92-ef4172a819b4"</span>,
+  <span class="json-key">"isEligible"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"activeCardsCount"</span>: <span class="json-number">3</span>,
+  <span class="json-key">"tier"</span>: <span class="json-string">"VIP Gold"</span>,
+  <span class="json-key">"message"</span>: <span class="json-string">"Sample DTO response demonstrating serialized response schema."</span>
+}</code></pre>
+        <p class="simulation-note">Interactive demonstration illustrating clean DTO validation and HTTP status codes.</p>
+      </div>
     </div>
   </section>
 
@@ -365,16 +599,67 @@
     <div class="contact-copy">
       <div class="section-label"><span></span> GET IN TOUCH</div>
       <h2 id="contact-title">Let's start<br><span class="text-accent">a conversation.</span></h2>
-      <p>For roles, collaborations, or a thoughtful technical conversation, email is the best way to reach me.</p>
-      <a class="button button--primary contact-primary" href="mailto:sunnyrebel286@gmail.com"><span>Email Me</span><span class="contact-primary-address">sunnyrebel286@gmail.com</span><span aria-hidden="true">↗</span></a>
+      <p>Whether you're looking for an experienced backend developer, discussing API architectures, or exploring a high-impact engineering role, I'd love to connect.</p>
+      
+      <form class="contact-form" id="quick-contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="e.g. Alex Smith" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Your Email</label>
+            <input type="email" id="contact-email" name="email" placeholder="e.g. alex@company.com" required autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-subject">Topic / Subject</label>
+          <input type="text" id="contact-subject" name="subject" placeholder="e.g. Full-time Role / ASP.NET Project" required>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="3" placeholder="Tell me about your project, team, or opportunity..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button button--primary" type="submit">
+            <span>Open Email Draft</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button class="button button--ghost copy-email-btn" type="button" data-email="sunnyrebel286@gmail.com" aria-label="Copy Sani's email address">
+            <span>Copy Direct Email</span>
+          </button>
+        </div>
+        <p class="form-note">Clicking "Open Email Draft" pre-fills your message in your default email client. You can also copy my direct email in 1 click.</p>
+      </form>
     </div>
+    
     <aside class="contact-cta" aria-labelledby="contact-alternatives-title">
-      <p class="contact-cta-label">ALSO ON</p>
-      <h3 id="contact-alternatives-title">Find me elsewhere.</h3>
-      <p>Prefer a professional network or want to browse my code?</p>
+      <p class="contact-cta-label">DIRECT REACH &amp; NETWORKS</p>
+      <h3 id="contact-alternatives-title">Connect &amp; Collaborate</h3>
+      <p>Available for full-time backend and software engineering positions.</p>
+      <div class="contact-direct-card">
+        <span class="direct-label">PRIMARY EMAIL</span>
+        <a class="direct-email" href="mailto:sunnyrebel286@gmail.com">sunnyrebel286@gmail.com</a>
+      </div>
       <ul class="contact-alternatives">
-        <li><a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer"><span>Connect on LinkedIn</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer"><span>View GitHub</span><span aria-hidden="true">↗</span></a></li>
+        <li>
+          <a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">
+            <span class="alt-link-text"><strong>LinkedIn</strong> — Professional Network</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">
+            <span class="alt-link-text"><strong>GitHub</strong> — Code Repositories</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="Sani%20kumar%20Resume.pdf" download>
+            <span class="alt-link-text"><strong>Resume PDF</strong> — Download CV</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </li>
       </ul>
     </aside>
   </section>
@@ -382,10 +667,31 @@
 
 <footer class="site-footer">
   <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">SK</span><span>Sani Kumar</span></a>
-  <nav class="footer-nav" aria-label="Footer navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-  <div class="footer-socials"><a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-  <p>© <span id="current-year"></span> Sani Kumar.</p>
+  <nav class="footer-nav" aria-label="Footer navigation">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#code-showcase">Architecture</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="footer-socials">
+    <a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="mailto:sunnyrebel286@gmail.com">Email</a>
+  </div>
+  <p>© <span id="current-year"></span> Sani Kumar. Crafted for Performance &amp; Reliability.</p>
 </footer>
+
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top of page" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true">
+  <span class="toast-icon">✓</span>
+  <span class="toast-message">Copied to clipboard!</span>
+</div>
+
 <script src="js/main.js" defer></script>
 </body>
 </html>
