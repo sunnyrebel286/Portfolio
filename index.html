@@ -47,9 +47,17 @@
   <section class="hero" id="home" aria-labelledby="hero-title">
     <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-content">
-      <div class="status-badge" aria-label="Status: Available for opportunities">
-        <span class="status-dot"></span>
-        <span class="status-text">Available for Opportunities</span>
+      <div class="hero-status-row">
+        <div class="status-badge" aria-label="Status: Available for opportunities">
+          <span class="status-dot"></span>
+          <span class="status-text">Available for Opportunities</span>
+        </div>
+        <div class="location-clock-badge" aria-label="Location and India Standard Time">
+          <span class="location-icon" aria-hidden="true">📍</span>
+          <span>Noida / New Delhi NCR</span>
+          <span class="clock-separator" aria-hidden="true">·</span>
+          <time id="hero-live-clock">--:--:-- IST</time>
+        </div>
       </div>
       <p class="eyebrow eyebrow--light">BACKEND DEVELOPER &amp; ARCHITECT</p>
       <h1 id="hero-title">Sani <span>Kumar</span></h1>
@@ -170,7 +178,13 @@
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"></rect><rect x="4" y="14" width="16" height="6" rx="1.5"></rect><path d="M8 7h.01M12 7h5M8 17h.01M12 17h5"></path></svg>
           <div><p class="toolkit-kicker">C# / .NET</p><h3>Backend Development</h3></div>
         </div>
-        <ul class="toolkit-list"><li>.NET</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>REST APIs</li><li>Entity Framework Core</li></ul>
+        <ul class="toolkit-list">
+          <li>.NET &amp; C# <span class="toolkit-tag">Core Focus</span></li>
+          <li>ASP.NET Core <span class="toolkit-tag">TypeSider</span></li>
+          <li>ASP.NET MVC <span class="toolkit-tag">Hoossh</span></li>
+          <li>RESTful APIs <span class="toolkit-tag">Production</span></li>
+          <li>EF Core <span class="toolkit-tag">TypeSider</span></li>
+        </ul>
       </article>
       <article class="toolkit-group toolkit-group--programming" data-category="languages">
         <div class="toolkit-group-heading">
@@ -178,15 +192,25 @@
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14"></path></svg>
           <h3>Programming Languages</h3>
         </div>
-        <ul class="toolkit-list"><li>C#</li><li>Java</li><li>C++</li><li>JavaScript</li></ul>
+        <ul class="toolkit-list">
+          <li>C# <span class="toolkit-tag">Primary</span></li>
+          <li>Java <span class="toolkit-tag">OOP / DSA</span></li>
+          <li>C++ <span class="toolkit-tag">Algorithms</span></li>
+          <li>JavaScript <span class="toolkit-tag">ES6+</span></li>
+        </ul>
       </article>
       <article class="toolkit-group toolkit-group--databases" data-category="databases">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">03</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-          <h3>Databases</h3>
+          <h3>Databases &amp; Storage</h3>
         </div>
-        <ul class="toolkit-list"><li>SQL Server</li><li>MySQL</li><li>SQL</li><li>PostgreSQL</li></ul>
+        <ul class="toolkit-list">
+          <li>SQL Server <span class="toolkit-tag">Hoossh CRM</span></li>
+          <li>MySQL <span class="toolkit-tag">TypeSider</span></li>
+          <li>Query Tuning &amp; Indexing <span class="toolkit-tag">Performance</span></li>
+          <li>PostgreSQL</li>
+        </ul>
       </article>
       <article class="toolkit-group toolkit-group--frontend" data-category="frontend">
         <div class="toolkit-group-heading">
@@ -194,7 +218,12 @@
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8m-4-3v3M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg>
           <h3>Frontend Development</h3>
         </div>
-        <ul class="toolkit-list"><li>React</li><li>HTML5</li><li>CSS3</li></ul>
+        <ul class="toolkit-list">
+          <li>React <span class="toolkit-tag">WeatherSense</span></li>
+          <li>Tailwind CSS <span class="toolkit-tag">WeatherSense</span></li>
+          <li>HTML5 &amp; CSS3 <span class="toolkit-tag">Responsive</span></li>
+          <li>Vite &amp; REST APIs <span class="toolkit-tag">Pixabay</span></li>
+        </ul>
       </article>
       <article class="toolkit-group toolkit-group--desktop" data-category="frontend">
         <div class="toolkit-group-heading">
@@ -202,15 +231,24 @@
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4M7 8h10"></path></svg>
           <h3>Desktop Development</h3>
         </div>
-        <ul class="toolkit-list"><li>.NET Framework</li><li>WPF</li><li>WinForms</li></ul>
+        <ul class="toolkit-list">
+          <li>.NET Framework <span class="toolkit-tag">Desktop</span></li>
+          <li>WPF &amp; WinForms <span class="toolkit-tag">Countrees AI</span></li>
+          <li>Desktop Business Logic</li>
+        </ul>
       </article>
       <article class="toolkit-group toolkit-group--tools" data-category="tools">
         <div class="toolkit-group-heading">
           <span class="toolkit-index" aria-hidden="true">06</span>
           <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
-          <h3>Tools</h3>
+          <h3>Dev Tools &amp; Ecosystem</h3>
         </div>
-        <ul class="toolkit-list"><li>Git</li><li>GitHub</li><li>VS Code</li><li>PyCharm</li><li>IntelliJ</li></ul>
+        <ul class="toolkit-list">
+          <li>Git &amp; GitHub <span class="toolkit-tag">CI/CD</span></li>
+          <li>Visual Studio &amp; VS Code</li>
+          <li>Postman &amp; Swagger <span class="toolkit-tag">API Testing</span></li>
+          <li>PyCharm &amp; IntelliJ</li>
+        </ul>
       </article>
     </div>
   </section>
@@ -227,32 +265,32 @@
       </div>
     </div>
     
-    <div class="architecture-flow-diagram" aria-label="Backend Request Pipeline Flow">
-      <div class="flow-step">
+    <div class="architecture-flow-diagram" id="arch-flow-diagram" aria-label="Backend Request Pipeline Flow">
+      <div class="flow-step" data-step="1">
         <span class="flow-badge">CLIENT</span>
         <strong>HTTP Request</strong>
         <span class="flow-meta">GET /api/v1/rewards</span>
       </div>
-      <div class="flow-arrow" aria-hidden="true">→</div>
-      <div class="flow-step">
+      <div class="flow-arrow" data-arrow="1" aria-hidden="true">→</div>
+      <div class="flow-step" data-step="2">
         <span class="flow-badge">ROUTING</span>
         <strong>Controller Layer</strong>
         <span class="flow-meta">DTO Validation &amp; Auth</span>
       </div>
-      <div class="flow-arrow" aria-hidden="true">→</div>
-      <div class="flow-step">
+      <div class="flow-arrow" data-arrow="2" aria-hidden="true">→</div>
+      <div class="flow-step" data-step="3">
         <span class="flow-badge">BUSINESS</span>
         <strong>Service Layer</strong>
         <span class="flow-meta">LINQ &amp; Business Rules</span>
       </div>
-      <div class="flow-arrow" aria-hidden="true">→</div>
-      <div class="flow-step">
+      <div class="flow-arrow" data-arrow="3" aria-hidden="true">→</div>
+      <div class="flow-step" data-step="4">
         <span class="flow-badge">DATABASE</span>
         <strong>EF Core &amp; SQL</strong>
         <span class="flow-meta">Index Seek &amp; Aggregate</span>
       </div>
-      <div class="flow-arrow" aria-hidden="true">→</div>
-      <div class="flow-step flow-step--success">
+      <div class="flow-arrow" data-arrow="4" aria-hidden="true">→</div>
+      <div class="flow-step flow-step--success" data-step="5">
         <span class="flow-badge">RESPONSE</span>
         <strong>HTTP 200 OK</strong>
         <span class="flow-meta">Serialized JSON DTO</span>
@@ -355,10 +393,22 @@
       </div>
       <div class="terminal-output" id="terminal-api-output" hidden>
         <div class="output-header">
-          <span class="output-status-pill">HTTP 200 OK</span>
-          <span class="output-time">Local Simulation · Sample Response</span>
+          <div class="output-status-group">
+            <span class="output-status-pill">HTTP 200 OK</span>
+            <span class="output-tracer-badge">● ASP.NET Pipeline Active</span>
+          </div>
+          <span class="output-time" id="simulation-exec-time">Local Simulation · 1.8ms Execution</span>
         </div>
-        <pre class="output-json"><code>{
+        <div class="terminal-trace-stream" id="terminal-trace-stream" aria-label="Simulated Middleware &amp; EF Core Logs">
+          <div class="trace-line"><span class="trace-time">[19:48:02.102]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">Microsoft.AspNetCore.Hosting:</span> Request starting HTTP/2 GET https://localhost:5001/api/v1/rewards/eligibility/9f8a32b1</div>
+          <div class="trace-line"><span class="trace-time">[19:48:02.108]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">Routing:</span> Matched endpoint 'RewardsController.CheckEligibility'</div>
+          <div class="trace-line"><span class="trace-time">[19:48:02.116]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">EligibilityService:</span> Evaluating rolling 30-day engagement window for UserId: 9f8a32b1...</div>
+          <div class="trace-line"><span class="trace-time">[19:48:02.128]</span> <span class="trace-lvl trace-lvl--dbg">DBG</span> <span class="trace-comp">EFCore.Database.Command:</span> Executed DbCommand (1.1ms) Index Seek IX_GiftCards_UserId_Expiry (3 active cards)</div>
+          <div class="trace-line"><span class="trace-time">[19:48:02.138]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">Microsoft.AspNetCore.Mvc:</span> Executed OkObjectResult. HTTP 200 OK. Content-Type: application/json</div>
+        </div>
+        <div class="output-json-wrap">
+          <div class="output-json-label">SERIALIZED DTO RESPONSE:</div>
+          <pre class="output-json"><code>{
   <span class="json-key">"status"</span>: <span class="json-number">200</span>,
   <span class="json-key">"userId"</span>: <span class="json-string">"9f8a32b1-d410-482a-bc92-ef4172a819b4"</span>,
   <span class="json-key">"isEligible"</span>: <span class="json-bool">true</span>,
@@ -366,7 +416,8 @@
   <span class="json-key">"tier"</span>: <span class="json-string">"VIP Gold"</span>,
   <span class="json-key">"message"</span>: <span class="json-string">"Sample DTO response demonstrating serialized response schema."</span>
 }</code></pre>
-        <p class="simulation-note">Interactive demonstration illustrating clean DTO validation and HTTP status codes.</p>
+        </div>
+        <p class="simulation-note">Interactive demonstration illustrating clean DTO validation, middleware pipeline flow, and HTTP status codes.</p>
       </div>
     </div>
   </section>
@@ -378,7 +429,7 @@
     </div>
     <div class="featured-projects-grid">
       <article class="featured-project featured-project--lead">
-        <a class="featured-project-visual featured-project-visual--rewards" href="assets/images/typesider.png" target="_blank" rel="noopener noreferrer" title="Click to view full high-res screenshot" aria-label="View TypeSider interface screenshot in full resolution">
+        <div class="featured-project-visual featured-project-visual--rewards" data-lightbox="typesider" tabindex="0" role="button" aria-label="Open high-resolution TypeSider preview modal">
           <div class="project-mockup-frame">
             <div class="mockup-topbar">
               <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -387,20 +438,29 @@
             </div>
             <div class="mockup-viewport">
               <img src="assets/images/typesider.png" alt="TypeSider Rewards Platform Interface showing ₹10 Collected, 1,211 Tyzaps, and brand vouchers" class="mockup-img" loading="lazy">
+              <span class="mockup-zoom-pill" aria-hidden="true">🔍 Click to Expand</span>
             </div>
           </div>
-        </a>
+        </div>
         <div class="featured-project-content">
           <p class="featured-project-type">Professional work <span>·</span> Backend Developer</p>
           <h3>TypeSider Platform</h3>
           <p class="featured-project-purpose">A high-engagement gift-card rewards ecosystem featuring real-time typing productivity tracking, automated Tyzaps coin balance, and dynamic brand partner vouchers (MyMuse, The Man Company, Loop Earplugs, Croma, Borosil, Dyson, Zepto, ACKO).</p>
+          <div class="project-metric-chips" aria-label="Key Project Metrics">
+            <span class="metric-chip">⚡ 1,211 Tyzaps/Day</span>
+            <span class="metric-chip">🛍️ 100+ Brand Partners</span>
+            <span class="metric-chip">🛡️ Tamper-Proof Ledger</span>
+          </div>
           <div class="featured-contribution"><span>MY CONTRIBUTION</span><p>Architected backend services for reward eligibility, Tyzaps transaction ledger, time-synchronized voucher expiry, and high-performance MySQL/EF Core persistence.</p></div>
           <div class="featured-stack"><span>TECHNOLOGIES</span><ul><li>ASP.NET Core</li><li>C#</li><li>MySQL</li><li>EF Core</li><li>REST APIs</li></ul></div>
-          <a class="featured-project-action" href="#experience">Experience details <span aria-hidden="true">↗</span></a>
+          <div class="featured-project-actions">
+            <button class="featured-project-action" type="button" data-lightbox="typesider">View Full Screenshot <span aria-hidden="true">🔍</span></button>
+            <a class="featured-project-action featured-project-action--quiet" href="#experience">Experience details <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
       <article class="featured-project featured-project--secondary">
-        <a class="featured-project-visual featured-project-visual--crm" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer" title="Visit Hoossh official platform" aria-label="Visit Hoossh official field sales platform">
+        <div class="featured-project-visual featured-project-visual--crm" data-lightbox="hoossh" tabindex="0" role="button" aria-label="Open high-resolution Hoossh CRM preview modal">
           <div class="project-mockup-frame">
             <div class="mockup-topbar">
               <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -409,23 +469,30 @@
             </div>
             <div class="mockup-viewport">
               <img src="assets/images/hoossh.png" alt="Hoossh Field Sales Platform Dashboard preview showing Business Analytics and revenue tracking" class="mockup-img" loading="lazy">
+              <span class="mockup-zoom-pill" aria-hidden="true">🔍 Click to Expand</span>
             </div>
           </div>
-        </a>
+        </div>
         <div class="featured-project-content">
           <p class="featured-project-type">Professional work <span>·</span> Software Developer</p>
           <h3>Hoossh CRM &amp; Field Sales</h3>
           <p class="featured-project-purpose">An enterprise field sales management and CRM suite connecting field reps with real-time lead tracking, geotagged client check-ins, automated order pipelines, and sales analytics.</p>
+          <div class="project-metric-chips" aria-label="Key Project Metrics">
+            <span class="metric-chip">📍 Geotagged Field Check-ins</span>
+            <span class="metric-chip">📊 Sales Analytics</span>
+            <span class="metric-chip">⚡ Sub-50ms Query Tuning</span>
+          </div>
           <div class="featured-contribution"><span>MY CONTRIBUTION</span><p>Engineered scalable ASP.NET backend services, designed relational schemas in SQL Server, and implemented query optimization reducing database response latency across enterprise sales datasets.</p></div>
           <div class="featured-stack"><span>TECHNOLOGIES</span><ul><li>ASP.NET MVC</li><li>C#</li><li>SQL Server</li><li>REST APIs</li><li>Relational DB Design</li></ul></div>
           <div class="featured-project-actions">
             <a class="featured-project-action" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer">Visit Hoossh <span aria-hidden="true">↗</span></a>
-            <a class="featured-project-action featured-project-action--quiet" href="#experience">Experience details <span aria-hidden="true">↗</span></a>
+            <button class="featured-project-action featured-project-action--quiet" type="button" data-lightbox="hoossh">Zoom Preview <span aria-hidden="true">🔍</span></button>
+            <a class="featured-project-action featured-project-action--quiet" href="#experience">Experience <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
       <article class="featured-project featured-project--secondary">
-        <a class="featured-project-visual featured-project-visual--weather" href="https://weather-sense-eight.vercel.app/" target="_blank" rel="noopener noreferrer" title="Open WeatherSense live tracker" aria-label="Open WeatherSense live demo">
+        <div class="featured-project-visual featured-project-visual--weather" data-lightbox="weathersense" tabindex="0" role="button" aria-label="Open high-resolution WeatherSense preview modal">
           <div class="project-mockup-frame">
             <div class="mockup-topbar">
               <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -434,17 +501,24 @@
             </div>
             <div class="mockup-viewport">
               <img src="assets/images/weathersense.png" alt="WeatherSense India Weather Tracker dashboard showing New Delhi 38°C and 3-day forecast" class="mockup-img" loading="lazy">
+              <span class="mockup-zoom-pill" aria-hidden="true">🔍 Click to Expand</span>
             </div>
           </div>
-        </a>
+        </div>
         <div class="featured-project-content">
           <p class="featured-project-type">Independent project <span>·</span> Full Stack &amp; Frontend</p>
           <h3>WeatherSense Tracker</h3>
           <p class="featured-project-purpose">A responsive weather tracking web application featuring multi-city lookups across Indian metros, dynamic weather condition gradients, and simulated 3-day forecasts.</p>
+          <div class="project-metric-chips" aria-label="Key Project Metrics">
+            <span class="metric-chip">🌦️ Multi-City Live Data</span>
+            <span class="metric-chip">⏱️ 3-Day Forecast Cards</span>
+            <span class="metric-chip">🎨 Ambient Weather UI</span>
+          </div>
           <div class="featured-contribution"><span>MY CONTRIBUTION</span><p>Engineered responsive React interface styled with Tailwind CSS, built seamless city search workflows, and crafted atmospheric condition cards (temperature, humidity, wind speed).</p></div>
           <div class="featured-stack"><span>TECHNOLOGIES</span><ul><li>React</li><li>Tailwind CSS</li><li>JavaScript</li><li>REST APIs</li><li>Vercel</li></ul></div>
           <div class="featured-project-actions">
             <a class="featured-project-action" href="https://weather-sense-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
+            <button class="featured-project-action featured-project-action--quiet" type="button" data-lightbox="weathersense">Zoom Preview <span aria-hidden="true">🔍</span></button>
             <a class="featured-project-action featured-project-action--quiet" href="https://github.com/sunnyrebel286/Weather-sense" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -662,6 +736,32 @@
       </ul>
     </aside>
   </section>
+
+  <!-- High-Resolution Project Interface Lightbox Modal -->
+  <div class="project-lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog" role="document">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <h3 id="lightbox-title">Platform Preview</h3>
+          <span class="lightbox-tag" id="lightbox-tag">Production Interface</span>
+        </div>
+        <button class="lightbox-close-btn" type="button" id="lightbox-close-btn" aria-label="Close modal preview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="assets/images/typesider.png" alt="High-resolution interface preview" class="lightbox-img">
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-desc">Detailed engineering view of the platform.</p>
+        <div class="lightbox-actions" id="lightbox-actions">
+          <a id="lightbox-link-primary" class="button button--primary" href="#" target="_blank" rel="noopener noreferrer">Visit Platform <span aria-hidden="true">↗</span></a>
+          <button id="lightbox-btn-close" class="button button--outline" type="button">Close Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">

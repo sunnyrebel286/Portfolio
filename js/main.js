@@ -414,20 +414,61 @@ if (copyCodeBtn) {
   });
 }
 
+/* ==========================================================================
+   Architecture Pipeline Request Simulation
+   ========================================================================== */
 if (runApiBtn && apiOutput) {
+  let isSimulating = false;
+  const flowSteps = document.querySelectorAll('#arch-flow-diagram .flow-step');
+  const flowArrows = document.querySelectorAll('#arch-flow-diagram .flow-arrow');
+
   runApiBtn.addEventListener('click', () => {
+    if (isSimulating) return;
+
     const isHidden = apiOutput.hasAttribute('hidden');
     if (isHidden) {
-      runApiBtn.style.opacity = '0.7';
-      runApiBtn.querySelector('span').textContent = '⏳ Simulating Pipeline...';
+      isSimulating = true;
+      runApiBtn.disabled = true;
+      runApiBtn.style.opacity = '0.75';
+      runApiBtn.querySelector('span').textContent = '⏳ Executing Request Pipeline...';
+
+      // Reset any active steps
+      flowSteps.forEach((s) => s.classList.remove('is-flowing'));
+      flowArrows.forEach((a) => a.classList.remove('is-flowing'));
+
+      // Sequential animation: step 1 -> arrow 1 -> step 2 -> arrow 2 -> ...
+      const sequence = [
+        { el: flowSteps[0], delay: 0 },
+        { el: flowArrows[0], delay: 180 },
+        { el: flowSteps[1], delay: 350 },
+        { el: flowArrows[1], delay: 520 },
+        { el: flowSteps[2], delay: 700 },
+        { el: flowArrows[2], delay: 880 },
+        { el: flowSteps[3], delay: 1050 },
+        { el: flowArrows[3], delay: 1220 },
+        { el: flowSteps[4], delay: 1400 },
+      ];
+
+      sequence.forEach(({ el, delay }) => {
+        if (el) {
+          setTimeout(() => {
+            el.classList.add('is-flowing');
+          }, delay);
+        }
+      });
+
       setTimeout(() => {
         apiOutput.removeAttribute('hidden');
+        runApiBtn.disabled = false;
         runApiBtn.style.opacity = '1';
         runApiBtn.querySelector('span').textContent = '🔄 Re-run Simulation';
-        showToast('✓ Simulation executed (HTTP 200 OK)');
-      }, 350);
+        isSimulating = false;
+        showToast('✓ Pipeline executed (HTTP 200 OK)');
+      }, 1650);
     } else {
       apiOutput.setAttribute('hidden', '');
+      flowSteps.forEach((s) => s.classList.remove('is-flowing'));
+      flowArrows.forEach((a) => a.classList.remove('is-flowing'));
       runApiBtn.querySelector('span').textContent = '⚡ Run Architecture Simulation';
     }
   });
@@ -523,4 +564,135 @@ if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
       card.style.transform = '';
     });
   });
+}
+
+/* ==========================================================================
+   Project High-Res Lightbox Modal Controller
+   ========================================================================== */
+const projectData = {
+  typesider: {
+    title: 'TypeSider Platform',
+    tag: 'Live Production Platform',
+    img: 'assets/images/typesider.png',
+    alt: 'TypeSider Live Interface showing Tyzaps, reward coins, and brand vouchers',
+    desc: 'Production dashboard view of TypeSider gift-card rewards ecosystem. Showcases live Tyzaps points, typing productivity metrics, flash deals, and partner brand voucher campaigns (MyMuse, The Man Company, Loop Earplugs, Croma, Borosil, Dyson, Zepto, ACKO).',
+    link: '#experience',
+    linkText: 'Read Experience Details ↗',
+  },
+  hoossh: {
+    title: 'Hoossh CRM & Field Sales',
+    tag: 'Enterprise SaaS Platform',
+    img: 'assets/images/hoossh.png',
+    alt: 'Hoossh Business Analytics and sales tracking dashboard',
+    desc: 'Official 3D preview of the Hoossh enterprise sales suite. Demonstrates desktop and mobile sales rep tracking, monthly revenue breakdown, active client counts, automated check-ins, and analytics powered by optimized SQL Server queries.',
+    link: 'https://www.hoossh.com/web/homeweb',
+    linkText: 'Visit Official Hoossh Site ↗',
+  },
+  weathersense: {
+    title: 'WeatherSense – India Weather Tracker',
+    tag: 'Deployed React Application',
+    img: 'assets/images/weathersense.png',
+    alt: 'WeatherSense India Weather Tracker dashboard view',
+    desc: 'Live deployed preview of WeatherSense on Vercel. Displays real-time city lookups across Indian metros (New Delhi 38°C, Hot and Hazy), atmospheric condition indicators (40% humidity, 15 km/h wind speed), dynamic weather color gradients, and 3-day meteorological forecast cards.',
+    link: 'https://weather-sense-eight.vercel.app/',
+    linkText: 'Open Live Application ↗',
+  },
+};
+
+const lightboxModal = document.querySelector('#project-lightbox');
+const lightboxBackdrop = document.querySelector('#lightbox-backdrop');
+const lightboxCloseBtn = document.querySelector('#lightbox-close-btn');
+const lightboxBtnClose = document.querySelector('#lightbox-btn-close');
+const lightboxImg = document.querySelector('#lightbox-img');
+const lightboxTitle = document.querySelector('#lightbox-title');
+const lightboxTag = document.querySelector('#lightbox-tag');
+const lightboxDesc = document.querySelector('#lightbox-desc');
+const lightboxLinkPrimary = document.querySelector('#lightbox-link-primary');
+
+let lastFocusedElement = null;
+
+const openLightbox = (key) => {
+  const data = projectData[key];
+  if (!data || !lightboxModal) return;
+
+  lastFocusedElement = document.activeElement;
+
+  if (lightboxImg) {
+    lightboxImg.src = data.img;
+    lightboxImg.alt = data.alt;
+  }
+  if (lightboxTitle) lightboxTitle.textContent = data.title;
+  if (lightboxTag) lightboxTag.textContent = data.tag;
+  if (lightboxDesc) lightboxDesc.textContent = data.desc;
+  if (lightboxLinkPrimary) {
+    lightboxLinkPrimary.href = data.link;
+    lightboxLinkPrimary.innerHTML = data.linkText;
+    if (data.link.startsWith('http')) {
+      lightboxLinkPrimary.setAttribute('target', '_blank');
+      lightboxLinkPrimary.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      lightboxLinkPrimary.removeAttribute('target');
+      lightboxLinkPrimary.removeAttribute('rel');
+    }
+  }
+
+  lightboxModal.removeAttribute('hidden');
+  document.body.style.overflow = 'hidden';
+  lightboxCloseBtn?.focus();
+};
+
+const closeLightbox = () => {
+  if (!lightboxModal) return;
+  lightboxModal.setAttribute('hidden', '');
+  document.body.style.overflow = '';
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+};
+
+document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    const key = trigger.getAttribute('data-lightbox');
+    openLightbox(key);
+  });
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const key = trigger.getAttribute('data-lightbox');
+      openLightbox(key);
+    }
+  });
+});
+
+lightboxCloseBtn?.addEventListener('click', closeLightbox);
+lightboxBtnClose?.addEventListener('click', closeLightbox);
+lightboxBackdrop?.addEventListener('click', closeLightbox);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightboxModal && !lightboxModal.hasAttribute('hidden')) {
+    closeLightbox();
+  }
+});
+
+/* ==========================================================================
+   Hero Live India Standard Time (IST) Clock
+   ========================================================================== */
+const heroClockEl = document.querySelector('#hero-live-clock');
+if (heroClockEl) {
+  const updateIstClock = () => {
+    try {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      });
+      heroClockEl.textContent = `${timeStr} IST`;
+    } catch (err) {}
+  };
+  updateIstClock();
+  setInterval(updateIstClock, 1000);
 }

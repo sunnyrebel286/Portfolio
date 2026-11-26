@@ -1,0 +1,7 @@
+# Dependencies & Temporary files
+node_modules/
+scratch/
+*.log
+.DS_Store
+Thumbs.db
+.env
