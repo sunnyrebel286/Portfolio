@@ -1,6 +1,7 @@
 # Dependencies & Temporary files
 node_modules/
 scratch/
+.tmp-edge-profile/
 *.log
 .DS_Store
 Thumbs.db

@@ -17,6 +17,7 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execSync, spawn } = require('child_process');
 
@@ -218,18 +219,39 @@ async function runBrowserSmokeTest() {
   }
 
   const port = 9333;
+  const userDataDir = path.join(ROOT_DIR, '.tmp-edge-profile');
+  if (fs.existsSync(userDataDir)) {
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
+  }
+  fs.mkdirSync(userDataDir, { recursive: true });
+  const fileUrl = `file:///${INDEX_HTML_PATH.replace(/\\/g, '/')}`;
   const edgeProc = spawn(edgePath, [
     '--headless=new',
     '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    `--user-data-dir=${userDataDir}`,
     `--remote-debugging-port=${port}`,
     '--window-size=1280,800',
-    `file:///${INDEX_HTML_PATH.replace(/\\/g, '/')}`
-  ]);
+    fileUrl
+  ], { stdio: 'ignore' });
 
   try {
-    await new Promise(r => setTimeout(r, 2000));
-    const targets = await fetch(`http://127.0.0.1:${port}/json`).then(r => r.json());
-    const page = targets.find(t => t.type === 'page');
+    let targets = null;
+    for (let attempt = 0; attempt < 25; attempt++) {
+      await new Promise(r => setTimeout(r, 400));
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/json`);
+        if (res.ok) {
+          targets = await res.json();
+          if (targets.some(t => t.type === 'page')) break;
+        }
+      } catch (_) {
+        // Edge CDP still starting
+      }
+    }
+
+    const page = targets && targets.find(t => t.type === 'page');
 
     if (!page) {
       throw new Error('Could not attach to headless Edge page target.');
@@ -250,44 +272,114 @@ async function runBrowserSmokeTest() {
       ws.send(JSON.stringify({ id: curId, method, params }));
     });
 
-    await new Promise(r => ws.onopen = r);
+    await new Promise((resolve, reject) => {
+      ws.onopen = resolve;
+      ws.onerror = reject;
+    });
     await send('Page.enable');
     await send('Runtime.enable');
+    await send('Page.navigate', { url: fileUrl });
+    await new Promise(r => setTimeout(r, 1500));
 
-    // Check for any unhandled JS errors in page
-    const titleRes = await send('Runtime.evaluate', { expression: 'document.title' });
-    const pageTitle = titleRes?.result?.value;
-    log(`  Page Title: "${pageTitle}"`, colors.gray);
-
-    // Test Theme Toggle
-    const themeTestRes = await send('Runtime.evaluate', {
-      expression: `(() => {
-        const btn = document.querySelector('#theme-toggle');
-        const initial = document.documentElement.dataset.theme;
-        if (btn) btn.click();
-        const toggled = document.documentElement.dataset.theme;
-        if (btn) btn.click(); // revert
-        return { initial, toggled };
+    // Scroll through lazy images so the browser loads all of them
+    await send('Runtime.evaluate', {
+      awaitPromise: true,
+      expression: `(async () => {
+        const imgs = Array.from(document.querySelectorAll('img'));
+        for (const img of imgs) {
+          img.scrollIntoView({ behavior: 'instant', block: 'center' });
+          await new Promise(r => setTimeout(r, 150));
+        }
+        window.scrollTo(0, 0);
+        await Promise.all(imgs.map(img => {
+          if (img.complete) return Promise.resolve();
+          return new Promise(res => {
+            img.addEventListener('load', res, { once: true });
+            img.addEventListener('error', res, { once: true });
+            setTimeout(res, 2500);
+          });
+        }));
       })()`
     });
 
-    // Test Simulation Button
-    const simTestRes = await send('Runtime.evaluate', {
+    // Check title, images, clock, theme toggle, simulation, and lightbox
+    const evalRes = await send('Runtime.evaluate', {
+      returnByValue: true,
       expression: `(() => {
-        const btn = document.querySelector('#run-api-test-btn');
-        if (btn) btn.click();
-        return !!btn;
+        const title = document.title;
+        const imgs = Array.from(document.querySelectorAll('img')).map(img => ({
+          src: img.getAttribute('src'),
+          complete: img.complete,
+          naturalWidth: img.naturalWidth
+        }));
+        const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0);
+
+        const clockEl = document.querySelector('#hero-live-clock');
+        const clockText = clockEl ? clockEl.textContent.trim() : '';
+
+        const themeBtn = document.querySelector('#theme-toggle');
+        const initialTheme = document.documentElement.dataset.theme;
+        if (themeBtn) themeBtn.click();
+        const toggledTheme = document.documentElement.dataset.theme;
+        if (themeBtn) themeBtn.click();
+
+        const simBtn = document.querySelector('#run-api-test-btn');
+        if (simBtn) simBtn.click();
+
+        const lbTrigger = document.querySelector('[data-lightbox]');
+        let lightboxOpened = false;
+        let lightboxClosed = false;
+        if (lbTrigger) {
+          lbTrigger.click();
+          const lb = document.querySelector('#project-lightbox');
+          lightboxOpened = !!(lb && !lb.hidden);
+          const closeBtn = document.querySelector('#lightbox-btn-close');
+          if (closeBtn) closeBtn.click();
+          lightboxClosed = !!(lb && lb.hidden);
+        }
+
+        return {
+          title,
+          imgCount: imgs.length,
+          brokenImgs,
+          clockText,
+          themeToggled: initialTheme !== toggledTheme,
+          hasSimBtn: !!simBtn,
+          lightboxOpened,
+          lightboxClosed
+        };
       })()`
     });
 
-    await new Promise(r => setTimeout(r, 600));
+    const summary = evalRes?.result?.value;
+    if (!summary || !summary.title) {
+      throw new Error('Page failed to render title.');
+    }
+    log(`  Page Title: "${summary.title}"`, colors.gray);
+
+    if (summary.brokenImgs.length > 0) {
+      throw new Error(`Broken images detected: ${summary.brokenImgs.map(i => i.src).join(', ')}`);
+    }
+    if (!summary.themeToggled) {
+      throw new Error('Theme toggle did not change data-theme attribute.');
+    }
+    if (!summary.hasSimBtn) {
+      throw new Error('API simulation button #run-api-test-btn not found.');
+    }
+    if (!summary.lightboxOpened || !summary.lightboxClosed) {
+      throw new Error(`Lightbox check failed (opened=${summary.lightboxOpened}, closed=${summary.lightboxClosed}).`);
+    }
+
+    await new Promise(r => setTimeout(r, 400));
 
     ws.close();
     edgeProc.kill();
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
 
-    log(`  ${colors.green}✓ Headless browser smoke test PASSED: Page loaded, theme toggle verified, simulation reactive.${colors.reset}`);
+    log(`  ${colors.green}✓ Headless browser smoke test PASSED (${summary.imgCount} images loaded, theme toggle, simulation & lightbox verified).${colors.reset}`);
   } catch (err) {
     edgeProc.kill();
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
     throw new Error(`Headless browser test failed: ${err.message}`);
   }
 }
