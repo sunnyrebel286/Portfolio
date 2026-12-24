@@ -379,25 +379,16 @@ async function runPlaywrightSmokeTest() {
           throw new Error('Theme toggle did not update data-theme');
         }
 
-        await page.click('[data-lightbox="typesider"]');
-        await page.waitForSelector('#project-lightbox:not([hidden])');
+        await page.click('button[data-lightbox="typesider"]');
+        await page.waitForSelector('#project-lightbox:not([hidden])', { timeout: 5000 });
         await page.keyboard.press('Escape');
-        const lbHidden = await page.evaluate(() => document.querySelector('#project-lightbox')?.hasAttribute('hidden'));
-        if (!lbHidden) {
-          throw new Error('Lightbox did not close on Escape');
-        }
+        await page.waitForSelector('#project-lightbox[hidden]', { state: 'attached', timeout: 5000 });
 
         await page.click('#quick-contact-form button[type="submit"]');
-        const errorVisible = await page.evaluate(() => !document.querySelector('#error-name')?.hasAttribute('hidden'));
-        if (!errorVisible) {
-          throw new Error('Contact form validation did not reveal inline error');
-        }
+        await page.waitForSelector('#error-name:not([hidden])', { timeout: 5000 });
 
-        await page.click('.copy-email-btn');
-        const toastVisible = await page.evaluate(() => document.querySelector('#toast')?.classList.contains('is-visible'));
-        if (!toastVisible) {
-          throw new Error('Copy email button did not trigger toast feedback');
-        }
+        await page.click('#contact .copy-email-btn');
+        await page.waitForSelector('#toast.is-visible', { timeout: 5000 });
       }
 
       await context.close();
