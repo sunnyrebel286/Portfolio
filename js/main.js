@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'portfolio-theme';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GITHUB_API_URL = 'https://api.github.com/users/sunnyrebel286/repos?sort=updated&per_page=9';
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const PREVIEW_DATA = {
   typesider: {
@@ -176,6 +177,186 @@ const initNavigation = () => {
   }
 };
 
+const initIstClock = () => {
+  const clockEl = document.querySelector('#hero-live-clock');
+  if (!clockEl) return;
+
+  const formatter = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  });
+
+  const render = () => {
+    clockEl.textContent = `${formatter.format(new Date())} IST`;
+  };
+
+  render();
+  setInterval(render, 1000);
+};
+
+const initTypewriter = () => {
+  const el = document.querySelector('#typewriter-text');
+  if (!el || REDUCED_MOTION) return;
+
+  let words = ['ASP.NET Core Web APIs', 'REST APIs and Architecture', 'Database and Query Optimization'];
+  try {
+    const parsed = JSON.parse(el.getAttribute('data-words') || '[]');
+    if (Array.isArray(parsed) && parsed.length > 0) words = parsed;
+  } catch {
+    words = ['ASP.NET Core Web APIs', 'REST APIs and Architecture', 'Database and Query Optimization'];
+  }
+
+  let wordIndex = 0;
+  let charIndex = words[0].length;
+  let deleting = true;
+
+  const tick = () => {
+    const word = words[wordIndex % words.length];
+    charIndex += deleting ? -1 : 1;
+    el.textContent = word.slice(0, charIndex);
+
+    let delay = deleting ? 45 : 85;
+    if (!deleting && charIndex === word.length) {
+      delay = 1900;
+      deleting = true;
+    } else if (deleting && charIndex === 0) {
+      deleting = false;
+      wordIndex += 1;
+      delay = 350;
+    }
+    setTimeout(tick, delay);
+  };
+
+  setTimeout(tick, 1800);
+};
+
+const initSkillFilters = () => {
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.skill-card');
+  if (!tabs.length || !cards.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter');
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-pressed', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-pressed', 'true');
+
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        if (match) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    });
+  });
+};
+
+const initArchitectureShowcase = () => {
+  const tabs = document.querySelectorAll('.code-tab');
+  const panes = document.querySelectorAll('.code-pane');
+  const copyBtn = document.querySelector('#copy-code-btn');
+  const runBtn = document.querySelector('#run-sim-btn');
+  const output = document.querySelector('#sim-output');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-tab');
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panes.forEach((p) => {
+        p.classList.remove('is-active');
+        p.setAttribute('hidden', '');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = document.querySelector(`.code-pane[data-pane="${key}"]`);
+      if (target) {
+        target.removeAttribute('hidden');
+        target.classList.add('is-active');
+      }
+    });
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const activeCode = document.querySelector('.code-pane.is-active code');
+    if (!activeCode) return;
+    const copied = await copyText(activeCode.textContent || '');
+    copyBtn.textContent = copied ? 'Copied' : 'Copy';
+    showToast(copied ? 'Code sample copied' : 'Unable to copy code sample');
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+    }, 2000);
+  });
+
+  if (runBtn && output) {
+    let running = false;
+    const nodes = document.querySelectorAll('#arch-flow .flow-node');
+    const arrows = document.querySelectorAll('#arch-flow .flow-arrow');
+
+    runBtn.addEventListener('click', () => {
+      if (running) return;
+      if (!output.hasAttribute('hidden')) {
+        output.setAttribute('hidden', '');
+        nodes.forEach((n) => n.classList.remove('is-flowing'));
+        arrows.forEach((a) => a.classList.remove('is-flowing'));
+        runBtn.textContent = 'Run Architecture Simulation';
+        return;
+      }
+
+      running = true;
+      runBtn.disabled = true;
+      runBtn.textContent = 'Running simulation…';
+      nodes.forEach((n) => n.classList.remove('is-flowing'));
+      arrows.forEach((a) => a.classList.remove('is-flowing'));
+
+      const sequence = [
+        nodes[0],
+        arrows[0],
+        nodes[1],
+        arrows[1],
+        nodes[2],
+        arrows[2],
+        nodes[3],
+        arrows[3],
+        nodes[4],
+      ];
+
+      if (REDUCED_MOTION) {
+        sequence.forEach((el) => el?.classList.add('is-flowing'));
+        output.removeAttribute('hidden');
+        runBtn.disabled = false;
+        runBtn.textContent = 'Reset Simulation';
+        running = false;
+        showToast('Sample trace ready (HTTP 200 OK)');
+        return;
+      }
+
+      sequence.forEach((el, index) => {
+        setTimeout(() => el?.classList.add('is-flowing'), index * 140);
+      });
+
+      setTimeout(() => {
+        output.removeAttribute('hidden');
+        runBtn.disabled = false;
+        runBtn.textContent = 'Reset Simulation';
+        running = false;
+        showToast('Sample trace ready (HTTP 200 OK)');
+      }, sequence.length * 140 + 120);
+    });
+  }
+};
+
 const initLightbox = () => {
   const modal = document.querySelector('#lightbox');
   if (!modal) return;
@@ -289,7 +470,7 @@ const loadGithubRepos = async () => {
       const top = document.createElement('div');
       top.className = 'repo-card-top';
 
-      const heading = document.createElement('h4');
+      const heading = document.createElement('h3');
       const anchor = document.createElement('a');
       anchor.href = repo.html_url;
       anchor.target = '_blank';
@@ -412,6 +593,10 @@ const initContactForm = () => {
 
 initTheme();
 initNavigation();
+initIstClock();
+initTypewriter();
+initSkillFilters();
+initArchitectureShowcase();
 initLightbox();
 loadGithubRepos();
 initContactForm();
