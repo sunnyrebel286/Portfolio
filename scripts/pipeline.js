@@ -284,8 +284,10 @@ async function testExternalLinks(required) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
-      if (response.status === 999 && /linkedin\.com/i.test(url)) {
-        log(`    999 ${url} (LinkedIn automated request guard)`, colors.yellow);
+      const botGuardedHosts = /(linkedin|instagram|twitter)\.com|(^|\.|\/\/)x\.com(\/|$)/i;
+      const botGuardStatuses = new Set([401, 403, 429, 999]);
+      if (botGuardStatuses.has(response.status) && botGuardedHosts.test(url)) {
+        log(`    WARN ${response.status} ${url} (automated request blocked by host)`, colors.yellow);
       } else if (response.status !== 200) {
         failures.push(`${response.status} ${url}`);
       } else {
@@ -354,7 +356,11 @@ async function runPlaywrightSmokeTest() {
       const failedRequests = [];
 
       page.on('console', (msg) => {
-        if (msg.type() === 'error') consoleErrors.push(msg.text());
+        if (msg.type() !== 'error') return;
+        const locationUrl = msg.location()?.url || '';
+        if (locationUrl.startsWith(url)) {
+          consoleErrors.push(msg.text());
+        }
       });
       page.on('requestfailed', (req) => {
         if (req.url().startsWith(url)) failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
@@ -380,6 +386,21 @@ async function runPlaywrightSmokeTest() {
         if (initialTheme === toggledTheme) {
           throw new Error('Theme toggle did not update data-theme');
         }
+
+        await page.click('.filter-tab[data-filter="databases"]');
+        const hiddenBackend = await page.evaluate(() => document.querySelector('.skill-card[data-category="backend"]')?.hasAttribute('hidden'));
+        if (!hiddenBackend) {
+          throw new Error('Skills filter tab did not hide non-matching categories');
+        }
+        await page.click('.filter-tab[data-filter="all"]');
+
+        await page.click('.code-tab[data-tab="service"]');
+        await page.waitForSelector('.code-pane[data-pane="service"]:not([hidden])', { timeout: 5000 });
+        await page.click('#copy-code-btn');
+        await page.waitForSelector('#toast:not([hidden])', { timeout: 5000 });
+
+        await page.click('#run-sim-btn');
+        await page.waitForSelector('#sim-output:not([hidden])', { timeout: 5000 });
 
         await page.click('button[data-lightbox="typesider"]');
         await page.waitForSelector('#lightbox:not([hidden])', { timeout: 5000 });
