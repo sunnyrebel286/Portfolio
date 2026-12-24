@@ -1995,6 +1995,33 @@ h4 {
 }
 
 @media (max-width: 639px) {
+  .site-header {
+    gap: 0.4rem;
+    padding-inline: 0.75rem;
+  }
+
+  .brand {
+    min-width: 44px;
+    gap: 0.4rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .theme-toggle {
+    padding: 0;
+  }
+
+  .theme-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
   .proof-strip {
     grid-template-columns: 1fr;
     gap: 0.6rem;
@@ -2013,6 +2040,17 @@ h4 {
   .header-resume {
     padding-inline: 0.7rem;
     font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 }
 
