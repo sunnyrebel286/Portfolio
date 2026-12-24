@@ -284,7 +284,9 @@ async function testExternalLinks(required) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
-      if (response.status !== 200) {
+      if (response.status === 999 && /linkedin\.com/i.test(url)) {
+        log(`    999 ${url} (LinkedIn automated request guard)`, colors.yellow);
+      } else if (response.status !== 200) {
         failures.push(`${response.status} ${url}`);
       } else {
         log(`    200 ${url}`, colors.gray);
@@ -380,15 +382,15 @@ async function runPlaywrightSmokeTest() {
         }
 
         await page.click('button[data-lightbox="typesider"]');
-        await page.waitForSelector('#project-lightbox:not([hidden])', { timeout: 5000 });
+        await page.waitForSelector('#lightbox:not([hidden])', { timeout: 5000 });
         await page.keyboard.press('Escape');
-        await page.waitForSelector('#project-lightbox[hidden]', { state: 'attached', timeout: 5000 });
+        await page.waitForSelector('#lightbox[hidden]', { state: 'attached', timeout: 5000 });
 
-        await page.click('#quick-contact-form button[type="submit"]');
-        await page.waitForSelector('#error-name:not([hidden])', { timeout: 5000 });
+        await page.click('#contact-form button[type="submit"]');
+        await page.waitForSelector('#name-error:not([hidden])', { timeout: 5000 });
 
-        await page.click('#contact .copy-email-btn');
-        await page.waitForSelector('#toast.is-visible', { timeout: 5000 });
+        await page.click('#copy-email-btn');
+        await page.waitForSelector('#toast:not([hidden])', { timeout: 5000 });
       }
 
       await context.close();

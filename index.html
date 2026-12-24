@@ -1,38 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sani Kumar | Backend Developer, C# and .NET</title>
-<meta name="description" content="Sani Kumar is a backend developer building applications and APIs with C#, ASP.NET Core, EF Core, and SQL.">
-<meta name="theme-color" content="#F7F7F4">
+<title>Sani Kumar | Backend Developer — C#, .NET, ASP.NET Core</title>
+<meta name="description" content="Single-page portfolio of Sani Kumar, a Backend Developer in Noida specializing in C#, .NET, ASP.NET Core, Entity Framework Core, MySQL, and SQL Server.">
+<meta name="theme-color" content="#0B1020">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://sunnyrebel286.github.io/Portfolio/">
 <meta property="og:site_name" content="Sani Kumar">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Sani Kumar | Backend Developer">
-<meta property="og:description" content="Backend developer building practical applications and APIs with C#, ASP.NET Core, EF Core, and SQL.">
+<meta property="og:description" content="Backend Developer specializing in C#, .NET, ASP.NET Core, MySQL, and SQL Server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sunnyrebel286.github.io/Portfolio/">
 <meta property="og:image" content="https://sunnyrebel286.github.io/Portfolio/assets/images/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sani Kumar, Backend Developer specializing in C#, .NET, ASP.NET Core, EF Core, and SQL.">
+<meta property="og:image:alt" content="Sani Kumar, Backend Developer specializing in C#, .NET, and ASP.NET Core.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sani Kumar | Backend Developer">
-<meta name="twitter:description" content="Backend developer building practical applications and APIs with C#, ASP.NET Core, EF Core, and SQL.">
+<meta name="twitter:description" content="Backend Developer specializing in C#, .NET, ASP.NET Core, MySQL, and SQL Server.">
 <meta name="twitter:image" content="https://sunnyrebel286.github.io/Portfolio/assets/images/og-image.jpg">
-<meta name="twitter:image:alt" content="Sani Kumar, Backend Developer specializing in C#, .NET, ASP.NET Core, EF Core, and SQL.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='43' fill='%23d8b98a' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image:alt" content="Sani Kumar, Backend Developer specializing in C#, .NET, and ASP.NET Core.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='43' fill='%23d8b98a' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/sections.css">
-<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,9 +38,17 @@
   "url": "https://sunnyrebel286.github.io/Portfolio/",
   "email": "mailto:sunnyrebel286@gmail.com",
   "image": "https://sunnyrebel286.github.io/Portfolio/assets/images/profile.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Noida",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
   "sameAs": [
     "https://github.com/sunnyrebel286",
-    "https://linkedin.com/in/sani-kumar/"
+    "https://www.linkedin.com/in/sani-kumar/",
+    "https://x.com/itz_sani_",
+    "https://www.instagram.com/__itz_sanii_/"
   ],
   "worksFor": {
     "@type": "Organization",
@@ -65,839 +69,545 @@
     ".NET",
     "ASP.NET Core",
     "ASP.NET MVC",
-    "Entity Framework Core",
-    "SQL Server",
+    "Entity Framework",
+    "REST APIs",
     "MySQL",
+    "SQL Server",
     "PostgreSQL",
-    "REST APIs"
+    "JavaScript",
+    "React",
+    "WPF",
+    "WinForms"
   ]
 }
 </script>
 </head>
 <body>
-<div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Sani Kumar home"><span class="brand-mark" aria-hidden="true">SK</span><span>Sani Kumar</span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#home" aria-label="Sani Kumar home">
+    <span class="brand-mark" aria-hidden="true">SK</span>
+    <span class="brand-name">Sani Kumar</span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
   </button>
-  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+  <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
-    <a href="#code-showcase">Architecture</a>
-    <a href="#projects">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#github">GitHub</a>
     <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="header-actions">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
-    <a class="header-contact" href="assets/documents/Sani_Kumar_Resume.pdf" download aria-label="Download resume PDF"><span aria-hidden="true">↓</span><span>Resume</span></a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <span class="theme-icon" aria-hidden="true">☼</span>
+      <span class="theme-label">Light</span>
+    </button>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-content">
-      <div class="hero-status-row">
-        <div class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Available for Opportunities</span>
-        </div>
-        <div class="location-clock-badge" aria-label="Location and India Standard Time">
-          <span aria-hidden="true">📍</span>
-          <span>Noida, UP</span>
-          <span class="clock-separator" aria-hidden="true">·</span>
-          <time id="hero-live-clock">--:--:-- IST</time>
-        </div>
+      <div class="hero-meta-row">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles</span>
+        <span class="location-label">Noida, Uttar Pradesh, India</span>
       </div>
-      <p class="eyebrow eyebrow--light">BACKEND DEVELOPER</p>
+      <p class="eyebrow">BACKEND DEVELOPER</p>
       <h1 id="hero-title">Sani <span>Kumar</span></h1>
-      <p class="hero-role">C# <span>·</span> .NET <span>·</span> <span class="typewriter" id="typewriter-text" data-words='["ASP.NET Core Web APIs", "REST APIs &amp; Schema Design", "Database &amp; Query Optimization", "Entity Framework Core"]'>ASP.NET Core Web APIs</span><span class="cursor-blink" aria-hidden="true">|</span></p>
-      <p class="hero-intro">I build backend applications and APIs with C# and .NET, focusing on reliable API contracts, thoughtful database schemas, and clean maintainable code.</p>
+      <p class="hero-role">C# · .NET · ASP.NET Core</p>
+      <p class="hero-summary">Building reliable backend APIs, disciplined relational schemas, and maintainable software systems with C#, .NET, and SQL.</p>
       <div class="hero-actions">
-        <a class="button button--primary" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
-        <a class="button button--outline" href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
-        <button class="button button--ghost copy-email-btn" type="button" data-email="sunnyrebel286@gmail.com" aria-label="Copy email address to clipboard">
-          <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span>Copy Email</span>
-        </button>
+        <a class="button button--primary" href="#projects">View projects</a>
+        <a class="button button--gold" href="assets/documents/Sani_Kumar_Resume.pdf" download>Download resume</a>
+        <a class="button button--outline" href="#contact">Contact</a>
       </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-number">Jan 2025</span>
-          <span class="stat-label">Building Since</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat-item">
-          <span class="stat-number">Live</span>
-          <span class="stat-label">Production Backend</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat-item">
-          <span class="stat-number">8.23</span>
-          <span class="stat-label">MCA CGPA (NIET)</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat-item">
-          <span class="stat-number">C# · .NET</span>
-          <span class="stat-label">Core Focus</span>
-        </div>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">GH</span> GitHub</a>
-        <a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> LinkedIn</a>
-        <a href="mailto:sunnyrebel286@gmail.com"><span aria-hidden="true">✉</span> Email</a>
-      </div>
+      <nav class="hero-socials" aria-label="Social links">
+        <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/itz_sani_" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/__itz_sanii_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <div class="hero-portrait-wrap">
-      <figure class="portrait-frame">
-        <picture>
-          <source srcset="assets/images/profile.webp" type="image/webp">
-          <img class="hero-portrait" src="assets/images/profile.jpg" width="634" height="783" alt="Portrait of Sani Kumar" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="floating-tech-badge floating-tech-badge--csharp" aria-hidden="true">
-          <span>⚡</span>
-          <span>C# &amp; .NET Core</span>
-        </div>
-        <div class="floating-tech-badge floating-tech-badge--db" aria-hidden="true">
-          <span>🗄️</span>
-          <span>SQL &amp; EF Core</span>
-        </div>
-      </figure>
-    </div>
+    <figure class="hero-portrait-wrap">
+      <img class="hero-portrait" src="assets/images/profile.jpg" width="634" height="783" alt="Portrait of Sani Kumar, Backend Developer" fetchpriority="high" decoding="async">
+    </figure>
   </section>
 
-  <section class="section about-section" id="about" aria-labelledby="about-title">
-    <div class="about-layout">
-      <div class="about-intro">
-        <div class="section-label"><span aria-hidden="true"></span> ABOUT ME</div>
-        <h2 id="about-title">Building systems that are dependable, readable, and built to grow.</h2>
-        <div class="about-meta-pill">
-          <span>Backend Developer</span>
-          <span aria-hidden="true">·</span>
-          <span>C# &amp; .NET Focus</span>
-        </div>
+  <section class="section surface-section" id="about" aria-labelledby="about-title">
+    <div class="section-inner about-layout">
+      <div class="about-heading">
+        <p class="section-label"><span></span>ABOUT</p>
+        <h2 id="about-title">How I think about engineering.</h2>
+        <p class="about-lead">I focus on the parts of software that keep products steady as they grow: clear API contracts, sound database design, and code that teammates can read and change with confidence.</p>
       </div>
-      <div class="about-copy">
-        <p class="lead-text">My focus is on how systems operate beneath the surface: the contract an API promises, how data is validated and stored, and how code remains maintainable as a product evolves.</p>
-        <p>From owning backend architecture for the live TypeSider rewards platform to building desktop and web applications with C# and .NET, I value clean separation of concerns and disciplined SQL design.</p>
-        <div class="engineering-principles">
-          <h3 class="principles-title">How I Think About Engineering</h3>
-          <div class="principles-grid">
-            <div class="principle-card">
-              <span class="principle-number">01</span>
-              <h4>Contract-First API Design</h4>
-              <p>Predictable endpoints, explicit DTOs, consistent HTTP responses, and defensive input validation.</p>
-            </div>
-            <div class="principle-card">
-              <span class="principle-number">02</span>
-              <h4>Data &amp; Query Discipline</h4>
-              <p>Normalized relational schemas, thoughtful indexing, and optimized queries with EF Core and SQL.</p>
-            </div>
-            <div class="principle-card">
-              <span class="principle-number">03</span>
-              <h4>Maintainable Architecture</h4>
-              <p>Clear separation of concerns, dependency injection, and decoupled business logic that survives iteration.</p>
-            </div>
-            <div class="principle-card">
-              <span class="principle-number">04</span>
-              <h4>Continuous Improvement</h4>
-              <p>Applying data structures, algorithms, and backend fundamentals to real production problems.</p>
-            </div>
-          </div>
-        </div>
+      <div class="principles-grid">
+        <article class="principle-card">
+          <span class="mono-index">01</span>
+          <h3>Contract-first API design</h3>
+          <p>Explicit request and response models, predictable HTTP semantics, thorough input validation, and clear error handling before implementation begins.</p>
+        </article>
+        <article class="principle-card">
+          <span class="mono-index">02</span>
+          <h3>Data and query discipline</h3>
+          <p>Normalized relational schemas, careful constraints, and deliberate query optimization across MySQL, SQL Server, and PostgreSQL.</p>
+        </article>
+        <article class="principle-card">
+          <span class="mono-index">03</span>
+          <h3>Maintainable architecture</h3>
+          <p>Clean separation between API, business logic, and data access using OOP principles so features stay easy to extend and debug.</p>
+        </article>
+        <article class="principle-card">
+          <span class="mono-index">04</span>
+          <h3>Continuous learning</h3>
+          <p>Strengthening fundamentals across data structures, algorithms, and backend tooling while applying new lessons directly to real projects.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section skills-section" id="skills" aria-labelledby="skills-title">
-    <div class="section-heading">
-      <div class="section-label"><span aria-hidden="true"></span> WHAT I WORK WITH</div>
-      <h2 id="skills-title">Technical Toolkit</h2>
-      <p>A practical toolkit across backend, data, web, and desktop development.</p>
-    </div>
-    <div class="skills-filter-nav" role="group" aria-label="Filter skill categories">
-      <button class="skills-filter-btn is-active" type="button" aria-pressed="true" data-filter="all">All Tools</button>
-      <button class="skills-filter-btn" type="button" aria-pressed="false" data-filter="backend">Backend &amp; .NET</button>
-      <button class="skills-filter-btn" type="button" aria-pressed="false" data-filter="languages">Languages</button>
-      <button class="skills-filter-btn" type="button" aria-pressed="false" data-filter="databases">Databases</button>
-      <button class="skills-filter-btn" type="button" aria-pressed="false" data-filter="frontend">Frontend &amp; Desktop</button>
-      <button class="skills-filter-btn" type="button" aria-pressed="false" data-filter="tools">Dev Tools</button>
-    </div>
-    <div class="toolkit-grid">
-      <article class="toolkit-group toolkit-group--featured" data-category="backend">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">01</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"></rect><rect x="4" y="14" width="16" height="6" rx="1.5"></rect><path d="M8 7h.01M12 7h5M8 17h.01M12 17h5"></path></svg>
-          <div><p class="toolkit-kicker">C# / .NET</p><h3>Backend Development</h3></div>
-        </div>
-        <ul class="toolkit-list">
-          <li>.NET &amp; C# <span class="toolkit-tag">Core Focus</span></li>
-          <li>ASP.NET Core <span class="toolkit-tag">TypeSider</span></li>
-          <li>ASP.NET MVC <span class="toolkit-tag">Hoossh</span></li>
-          <li>REST APIs <span class="toolkit-tag">Production</span></li>
-          <li>Entity Framework <span class="toolkit-tag">EF Core</span></li>
-        </ul>
-      </article>
-      <article class="toolkit-group toolkit-group--programming" data-category="languages">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">02</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14"></path></svg>
-          <h3>Programming Languages</h3>
-        </div>
-        <ul class="toolkit-list">
-          <li>C# <span class="toolkit-tag">Primary</span></li>
-          <li>Java <span class="toolkit-tag">OOP / DSA</span></li>
-          <li>C++ <span class="toolkit-tag">Algorithms</span></li>
-          <li>JavaScript</li>
-        </ul>
-      </article>
-      <article class="toolkit-group toolkit-group--databases" data-category="databases">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">03</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-          <h3>Databases &amp; Storage</h3>
-        </div>
-        <ul class="toolkit-list">
-          <li>SQL Server <span class="toolkit-tag">Hoossh CRM</span></li>
-          <li>MySQL <span class="toolkit-tag">TypeSider</span></li>
-          <li>SQL &amp; Query Optimization</li>
-          <li>PostgreSQL</li>
-        </ul>
-      </article>
-      <article class="toolkit-group toolkit-group--frontend" data-category="frontend">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">04</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8m-4-3v3M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg>
-          <h3>Frontend Development</h3>
-        </div>
-        <ul class="toolkit-list">
-          <li>React <span class="toolkit-tag">WeatherSense</span></li>
-          <li>HTML5 &amp; CSS3 <span class="toolkit-tag">Responsive</span></li>
-          <li>JavaScript</li>
-        </ul>
-      </article>
-      <article class="toolkit-group toolkit-group--desktop" data-category="frontend">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">05</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4M7 8h10"></path></svg>
-          <h3>Desktop Development</h3>
-        </div>
-        <ul class="toolkit-list">
-          <li>.NET Framework <span class="toolkit-tag">Desktop</span></li>
-          <li>WPF &amp; WinForms <span class="toolkit-tag">Countrees AI</span></li>
-          <li>Desktop Business Logic</li>
-        </ul>
-      </article>
-      <article class="toolkit-group toolkit-group--tools" data-category="tools">
-        <div class="toolkit-group-heading">
-          <span class="toolkit-index" aria-hidden="true">06</span>
-          <svg class="toolkit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
-          <h3>Dev Tools</h3>
-        </div>
-        <ul class="toolkit-list">
-          <li>Git</li>
-          <li>VS Code</li>
-          <li>PyCharm</li>
-          <li>IntelliJ</li>
-        </ul>
-      </article>
+  <section class="section night-section" id="skills" aria-labelledby="skills-title">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label"><span></span>TECHNICAL SKILLS</p>
+        <h2 id="skills-title">Grouped toolkit</h2>
+        <p class="section-subtitle">Core backend technologies alongside database, web, desktop, and developer tooling.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card skill-card--featured">
+          <p class="skill-card-label">01 · PRIMARY</p>
+          <h3>Backend</h3>
+          <ul class="tag-list">
+            <li>C#</li>
+            <li>.NET</li>
+            <li>ASP.NET Core</li>
+            <li>MVC</li>
+            <li>Entity Framework</li>
+            <li>REST APIs</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <p class="skill-card-label">02 · DATA</p>
+          <h3>Databases</h3>
+          <ul class="tag-list">
+            <li>MySQL</li>
+            <li>SQL Server</li>
+            <li>PostgreSQL</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <p class="skill-card-label">03 · WEB</p>
+          <h3>Frontend</h3>
+          <ul class="tag-list">
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <p class="skill-card-label">04 · FOUNDATIONS</p>
+          <h3>Other languages</h3>
+          <ul class="tag-list">
+            <li>Java</li>
+            <li>C++</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <p class="skill-card-label">05 · WORKFLOW</p>
+          <h3>Tools</h3>
+          <ul class="tag-list">
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Visual Studio</li>
+            <li>VS Code</li>
+            <li>Postman</li>
+            <li>Swagger</li>
+            <li>IntelliJ</li>
+            <li>PyCharm</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <p class="skill-card-label">06 · WINDOWS</p>
+          <h3>Desktop</h3>
+          <ul class="tag-list">
+            <li>.NET Framework</li>
+            <li>WPF</li>
+            <li>WinForms</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section code-showcase-section" id="code-showcase" aria-labelledby="showcase-title">
-    <div class="section-heading-row">
-      <div>
-        <div class="section-label"><span aria-hidden="true"></span> BACKEND ARCHITECTURE</div>
-        <h2 id="showcase-title">Inside the Backend</h2>
-        <p>Anonymized C# and SQL patterns illustrating API layering and query design.</p>
+  <section class="section surface-section" id="projects" aria-labelledby="projects-title">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label"><span></span>SELECTED WORK</p>
+        <h2 id="projects-title">Featured projects</h2>
+        <p class="section-subtitle">Professional backend platforms and an independent frontend application.</p>
       </div>
-      <div class="showcase-badge-wrap">
-        <span class="code-badge">Illustrative Pattern</span>
-      </div>
-    </div>
 
-    <div class="architecture-flow-diagram" id="arch-flow-diagram" aria-label="Backend request pipeline flow">
-      <div class="flow-step" data-step="1">
-        <span class="flow-badge">CLIENT</span>
-        <strong>HTTP Request</strong>
-        <span class="flow-meta">GET /api/v1/rewards</span>
-      </div>
-      <div class="flow-arrow" data-arrow="1" aria-hidden="true">→</div>
-      <div class="flow-step" data-step="2">
-        <span class="flow-badge">ROUTING</span>
-        <strong>Controller Layer</strong>
-        <span class="flow-meta">DTO Validation &amp; Auth</span>
-      </div>
-      <div class="flow-arrow" data-arrow="2" aria-hidden="true">→</div>
-      <div class="flow-step" data-step="3">
-        <span class="flow-badge">BUSINESS</span>
-        <strong>Service Layer</strong>
-        <span class="flow-meta">LINQ &amp; Business Rules</span>
-      </div>
-      <div class="flow-arrow" data-arrow="3" aria-hidden="true">→</div>
-      <div class="flow-step" data-step="4">
-        <span class="flow-badge">DATABASE</span>
-        <strong>EF Core &amp; SQL</strong>
-        <span class="flow-meta">Index Seek &amp; Aggregate</span>
-      </div>
-      <div class="flow-arrow" data-arrow="4" aria-hidden="true">→</div>
-      <div class="flow-step flow-step--success" data-step="5">
-        <span class="flow-badge">RESPONSE</span>
-        <strong>HTTP 200 OK</strong>
-        <span class="flow-meta">Serialized JSON DTO</span>
-      </div>
-    </div>
-
-    <div class="code-terminal-card">
-      <div class="terminal-header">
-        <div class="terminal-dots" aria-hidden="true">
-          <span class="dot dot--red"></span>
-          <span class="dot dot--yellow"></span>
-          <span class="dot dot--green"></span>
-        </div>
-        <div class="terminal-tabs" role="tablist" aria-label="Code showcase files">
-          <button class="terminal-tab is-active" id="tab-controller" type="button" role="tab" aria-selected="true" aria-controls="pane-controller" data-tab="controller">RewardsController.cs</button>
-          <button class="terminal-tab" id="tab-service" type="button" role="tab" aria-selected="false" aria-controls="pane-service" data-tab="service">EligibilityService.cs</button>
-          <button class="terminal-tab" id="tab-database" type="button" role="tab" aria-selected="false" aria-controls="pane-database" data-tab="database">Optimization.sql</button>
-        </div>
-        <div class="terminal-actions">
-          <button class="terminal-action-btn" id="copy-code-btn" type="button" aria-label="Copy code snippet to clipboard">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <span class="copy-code-text">Copy</span>
+      <div class="projects-grid">
+        <article class="project-card project-card--lead">
+          <button class="project-media" type="button" data-lightbox="typesider" aria-label="Open larger preview of TypeSider Platform">
+            <img src="assets/images/typesider.webp" width="1024" height="550" alt="TypeSider gift-card rewards platform screenshot" loading="lazy" decoding="async">
+            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
           </button>
-        </div>
-      </div>
-      <div class="terminal-body">
-        <div class="terminal-pane is-active" id="pane-controller" role="tabpanel" aria-labelledby="tab-controller" data-pane="controller">
-          <pre class="code-block"><code><span class="c-attr">[ApiController]</span>
-<span class="c-attr">[Route("api/v1/[controller]")]</span>
-<span class="c-keyword">public class</span> <span class="c-type">RewardsController</span> : <span class="c-type">ControllerBase</span>
-{
-    <span class="c-keyword">private readonly</span> <span class="c-type">IRewardService</span> <span class="c-var">_rewardService</span>;
-    <span class="c-keyword">private readonly</span> <span class="c-type">ILogger&lt;RewardsController&gt;</span> <span class="c-var">_logger</span>;
-
-    <span class="c-keyword">public</span> <span class="c-func">RewardsController</span>(<span class="c-type">IRewardService</span> rewardService, <span class="c-type">ILogger&lt;RewardsController&gt;</span> logger)
-    {
-        <span class="c-var">_rewardService</span> = rewardService;
-        <span class="c-var">_logger</span> = logger;
-    }
-
-    <span class="c-attr">[HttpGet("eligibility/{userId:guid}")]</span>
-    <span class="c-attr">[ProducesResponseType(typeof(RewardEligibilityDto), StatusCodes.Status200OK)]</span>
-    <span class="c-keyword">public async</span> <span class="c-type">Task&lt;IActionResult&gt;</span> <span class="c-func">CheckEligibility</span>(<span class="c-type">Guid</span> userId)
-    {
-        <span class="c-keyword">var</span> result = <span class="c-keyword">await</span> <span class="c-var">_rewardService</span>.<span class="c-func">EvaluateEligibilityAsync</span>(userId);
-        <span class="c-keyword">return</span> <span class="c-func">Ok</span>(result);
-    }
-}</code></pre>
-        </div>
-        <div class="terminal-pane" id="pane-service" role="tabpanel" aria-labelledby="tab-service" data-pane="service" hidden>
-          <pre class="code-block"><code><span class="c-keyword">public class</span> <span class="c-type">EligibilityService</span> : <span class="c-type">IRewardService</span>
-{
-    <span class="c-keyword">private readonly</span> <span class="c-type">AppDbContext</span> <span class="c-var">_context</span>;
-
-    <span class="c-keyword">public async</span> <span class="c-type">Task&lt;RewardEligibilityDto&gt;</span> <span class="c-func">EvaluateEligibilityAsync</span>(<span class="c-type">Guid</span> userId)
-    {
-        <span class="c-keyword">var</span> cutoff = <span class="c-type">DateTime</span>.UtcNow.<span class="c-func">AddDays</span>(-30);
-
-        <span class="c-keyword">var</span> activeCards = <span class="c-keyword">await</span> <span class="c-var">_context</span>.GiftCards
-            .<span class="c-func">AsNoTracking</span>()
-            .<span class="c-func">Where</span>(c =&gt; c.UserId == userId &amp;&amp; c.IssuedAt &gt;= cutoff &amp;&amp; !c.IsExpired)
-            .<span class="c-func">OrderByDescending</span>(c =&gt; c.IssuedAt)
-            .<span class="c-func">ToListAsync</span>();
-
-        <span class="c-keyword">return new</span> <span class="c-type">RewardEligibilityDto</span>(
-            UserId: userId,
-            IsEligible: activeCards.Count &gt; 0,
-            ActiveCardsCount: activeCards.Count,
-            Tier: activeCards.Count &gt;= 5 ? <span class="c-string">"VIP Gold"</span> : <span class="c-string">"Standard"</span>
-        );
-    }
-}</code></pre>
-        </div>
-        <div class="terminal-pane" id="pane-database" role="tabpanel" aria-labelledby="tab-database" data-pane="database" hidden>
-          <pre class="code-block"><code><span class="c-keyword">CREATE NONCLUSTERED INDEX</span> <span class="c-type">IX_GiftCards_UserId_Expiry</span>
-<span class="c-keyword">ON</span> dbo.GiftCards (UserId, IsExpired)
-<span class="c-keyword">INCLUDE</span> (CardValue, IssuedAt, ExpiryDate);
-
-<span class="c-keyword">SELECT</span>
-    UserId,
-    <span class="c-func">COUNT</span>(CardId) <span class="c-keyword">AS</span> ActiveCardCount,
-    <span class="c-func">SUM</span>(CardValue) <span class="c-keyword">AS</span> TotalRewardBalance
-<span class="c-keyword">FROM</span> dbo.GiftCards
-<span class="c-keyword">WHERE</span> UserId = @UserId <span class="c-keyword">AND</span> IsExpired = 0 <span class="c-keyword">AND</span> ExpiryDate &gt; <span class="c-func">GETUTCDATE</span>()
-<span class="c-keyword">GROUP BY</span> UserId;</code></pre>
-        </div>
-      </div>
-      <div class="terminal-footer">
-        <div class="terminal-status">
-          <span class="terminal-status-light" aria-hidden="true"></span>
-          <span>ASP.NET Core · EF Core · SQL</span>
-        </div>
-        <button class="terminal-run-btn" id="run-api-test-btn" type="button">
-          <span>Run Architecture Simulation</span>
-        </button>
-      </div>
-      <div class="terminal-output" id="terminal-api-output" hidden>
-        <div class="output-header">
-          <div class="output-status-group">
-            <span class="output-status-pill">HTTP 200 OK</span>
-            <span class="output-tracer-badge">Illustrative Pipeline Trace</span>
+          <div class="project-body">
+            <p class="project-kicker">PROFESSIONAL WORK · LIVE</p>
+            <h3>TypeSider Platform</h3>
+            <p class="project-summary">A gift-card rewards platform where the desktop app is live and the mobile app is rolling out.</p>
+            <div class="project-detail">
+              <span class="detail-label">MY CONTRIBUTION</span>
+              <p>Sole backend owner. Owns architecture, API design, and database schema.</p>
+            </div>
+            <ul class="project-features">
+              <li>Real-time eligibility engine that checks user engagement inside a rolling time window to unlock gift-card rewards.</li>
+              <li>Unclaimed rewards expire automatically to prevent misuse.</li>
+              <li>Gift-card API integration with dual-server time synchronisation so changing the device clock cannot unlock or extend rewards.</li>
+              <li>Referral rewards module (in progress) where users earn and redeem shopping credits.</li>
+            </ul>
+            <ul class="tag-list" aria-label="TypeSider Platform technologies">
+              <li>ASP.NET Core</li>
+              <li>C#</li>
+              <li>MySQL</li>
+              <li>EF Core</li>
+            </ul>
+            <div class="project-actions">
+              <button class="button button--primary button--small" type="button" data-lightbox="typesider">Preview screenshot</button>
+            </div>
           </div>
-          <span class="output-time" id="simulation-exec-time">Simulated Locally (Sample Output)</span>
-        </div>
-        <div class="terminal-trace-stream" id="terminal-trace-stream" aria-label="Sample middleware and EF Core trace">
-          <div class="trace-line"><span class="trace-time">[STEP 1]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">Hosting:</span> Request received GET /api/v1/rewards/eligibility/9f8a32b1</div>
-          <div class="trace-line"><span class="trace-time">[STEP 2]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">Routing:</span> Matched endpoint RewardsController.CheckEligibility</div>
-          <div class="trace-line"><span class="trace-time">[STEP 3]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">EligibilityService:</span> Evaluating rolling engagement window</div>
-          <div class="trace-line"><span class="trace-time">[STEP 4]</span> <span class="trace-lvl trace-lvl--dbg">DBG</span> <span class="trace-comp">EFCore:</span> Querying GiftCards using IX_GiftCards_UserId_Expiry</div>
-          <div class="trace-line"><span class="trace-time">[STEP 5]</span> <span class="trace-lvl trace-lvl--inf">INF</span> <span class="trace-comp">MVC:</span> Executed OkObjectResult with JSON DTO</div>
-        </div>
-        <div class="output-json-wrap">
-          <div class="output-json-label">SAMPLE DTO RESPONSE</div>
-          <pre class="output-json"><code>{
-  <span class="json-key">"status"</span>: <span class="json-number">200</span>,
-  <span class="json-key">"userId"</span>: <span class="json-string">"9f8a32b1-d410-482a-bc92-ef4172a819b4"</span>,
-  <span class="json-key">"isEligible"</span>: <span class="json-bool">true</span>,
-  <span class="json-key">"activeCardsCount"</span>: <span class="json-number">3</span>,
-  <span class="json-key">"tier"</span>: <span class="json-string">"Standard"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Sample response illustrating the serialized DTO schema."</span>
-}</code></pre>
-        </div>
-        <p class="simulation-note">Local browser simulation showing layer order and response shape; no live backend call is made.</p>
+        </article>
+
+        <article class="project-card">
+          <button class="project-media" type="button" data-lightbox="hoossh" aria-label="Open larger preview of HOOSSH CRM and Field Sales Platform">
+            <img src="assets/images/hoossh.webp" width="1400" height="764" alt="HOOSSH CRM and field sales management platform screenshot" loading="lazy" decoding="async">
+            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
+          </button>
+          <div class="project-body">
+            <p class="project-kicker">PROFESSIONAL WORK · 2025 TO 2026</p>
+            <h3>HOOSSH CRM and Field Sales Platform</h3>
+            <p class="project-summary">A CRM and field sales management suite for lead tracking, client check-ins, order pipelines, and sales analytics.</p>
+            <div class="project-detail">
+              <span class="detail-label">MY CONTRIBUTION</span>
+              <p>Backend development, relational database design, query optimisation, and collaboration across teams.</p>
+            </div>
+            <ul class="project-features">
+              <li>Lead tracking, client check-ins, order pipelines, and sales analytics workflows.</li>
+              <li>Relational SQL Server schema design and query optimisation.</li>
+              <li>Recognition: Emerging Star of the Month at HOOSSH.</li>
+            </ul>
+            <ul class="tag-list" aria-label="HOOSSH technologies">
+              <li>ASP.NET MVC</li>
+              <li>C#</li>
+              <li>SQL Server</li>
+              <li>REST API</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button--primary button--small" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer">Visit HOOSSH <span aria-hidden="true">↗</span></a>
+              <button class="button button--outline-surface button--small" type="button" data-lightbox="hoossh">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <button class="project-media" type="button" data-lightbox="weathersense" aria-label="Open larger preview of WeatherSense">
+            <img src="assets/images/weathersense.webp" width="1174" height="707" alt="WeatherSense weather tracker screenshot" loading="lazy" decoding="async">
+            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
+          </button>
+          <div class="project-body">
+            <p class="project-kicker">INDEPENDENT PROJECT</p>
+            <h3>WeatherSense</h3>
+            <p class="project-summary">Weather tracker with multi-city search across Indian cities, condition cards, and a three-day forecast that uses simulated values.</p>
+            <div class="project-detail">
+              <span class="detail-label">MY CONTRIBUTION</span>
+              <p>Designed and built the responsive React interface, city search, and weather condition cards deployed on Vercel.</p>
+            </div>
+            <ul class="project-features">
+              <li>Multi-city search across Indian cities.</li>
+              <li>Weather condition cards displaying temperature, humidity, and wind.</li>
+              <li>Three-day forecast built with simulated values rather than a live forecast feed.</li>
+            </ul>
+            <ul class="tag-list" aria-label="WeatherSense technologies">
+              <li>React</li>
+              <li>Tailwind CSS</li>
+              <li>JavaScript</li>
+              <li>REST APIs</li>
+              <li>Vercel</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button--primary button--small" href="https://weather-sense-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="button button--outline-surface button--small" href="https://github.com/sunnyrebel286/Weather-sense" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+              <button class="button button--outline-surface button--small" type="button" data-lightbox="weathersense">Preview</button>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-    <div class="section-heading-row">
-      <div>
-        <div class="section-label"><span aria-hidden="true"></span> SELECTED WORK</div>
-        <h2 id="projects-title">Featured Projects</h2>
-        <p>Professional contributions alongside an independent build.</p>
+  <section class="section night-section" id="github" aria-labelledby="github-title">
+    <div class="section-inner">
+      <div class="section-header section-header--split">
+        <div>
+          <p class="section-label"><span></span>MORE PROJECTS &amp; OPEN CODE</p>
+          <h2 id="github-title">More projects and GitHub</h2>
+          <p class="section-subtitle">Additional web projects and public repositories loaded directly from the GitHub API.</p>
+        </div>
+        <a class="text-link" href="https://github.com/sunnyrebel286?tab=repositories" target="_blank" rel="noopener noreferrer">View all on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="text-link" href="#more-projects">Explore More Projects <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="featured-projects-grid">
-      <article class="featured-project featured-project--lead">
-        <div class="featured-project-visual featured-project-visual--rewards" data-lightbox="typesider" tabindex="0" role="button" aria-label="Open high-resolution TypeSider preview modal">
-          <div class="project-mockup-frame">
-            <div class="mockup-topbar">
-              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="mockup-url">TypeSider Desktop App</span>
-              <span class="mockup-pill mockup-pill--live">LIVE PLATFORM</span>
-            </div>
-            <div class="mockup-viewport">
-              <img src="assets/images/typesider.webp" width="1024" height="550" alt="TypeSider rewards platform interface showing Tyzaps balance and brand vouchers" class="mockup-img" loading="lazy" decoding="async">
-              <span class="mockup-zoom-pill" aria-hidden="true">Click to Expand</span>
-            </div>
-          </div>
-        </div>
-        <div class="featured-project-content">
-          <p class="featured-project-type">Professional work <span>·</span> Backend Developer</p>
-          <h3>TypeSider Platform</h3>
-          <p class="featured-project-purpose">A live gift-card rewards platform where the desktop app is live and the mobile app is rolling out, built on ASP.NET Core, C#, MySQL, and EF Core.</p>
-          <div class="project-metric-chips" aria-label="Key architectural capabilities">
-            <span class="metric-chip">Rolling-window eligibility</span>
-            <span class="metric-chip">Dual-server time sync</span>
-            <span class="metric-chip">Referral rewards module</span>
-          </div>
-          <div class="featured-contribution">
-            <span>MY CONTRIBUTION</span>
-            <p>Sole backend owner responsible for end-to-end architecture, API design, database schema, real-time reward eligibility, tamper-resistant unlock and expiry logic, and the upcoming referral rewards module.</p>
-          </div>
-          <div class="featured-stack">
-            <span>TECHNOLOGIES</span>
-            <ul><li>ASP.NET Core</li><li>C#</li><li>MySQL</li><li>EF Core</li></ul>
-          </div>
-          <div class="featured-project-actions">
-            <button class="featured-project-action" type="button" data-lightbox="typesider">View Full Screenshot</button>
-            <a class="featured-project-action featured-project-action--quiet" href="#experience">Experience details <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
 
-      <article class="featured-project featured-project--secondary">
-        <div class="featured-project-visual featured-project-visual--crm" data-lightbox="hoossh" tabindex="0" role="button" aria-label="Open high-resolution Hoossh CRM preview modal">
-          <div class="project-mockup-frame">
-            <div class="mockup-topbar">
-              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="mockup-url">hoossh.com/web/homeweb</span>
-              <span class="mockup-pill mockup-pill--enterprise">ENTERPRISE CRM</span>
-            </div>
-            <div class="mockup-viewport">
-              <img src="assets/images/hoossh.webp" width="1400" height="764" alt="Hoossh field sales CRM dashboard preview showing business analytics" class="mockup-img" loading="lazy" decoding="async">
-              <span class="mockup-zoom-pill" aria-hidden="true">Click to Expand</span>
-            </div>
+      <div class="more-projects-list">
+        <article class="more-project-row">
+          <div>
+            <p class="project-kicker">WEB UTILITY</p>
+            <h3>Digital Clock</h3>
+            <p>Browser clock with a 12-hour and 24-hour switch.</p>
           </div>
-        </div>
-        <div class="featured-project-content">
-          <p class="featured-project-type">Professional work <span>·</span> Software Developer</p>
-          <h3>Hoossh CRM Platform</h3>
-          <p class="featured-project-purpose">A field sales CRM platform supporting backend business workflows, sales tracking, and analytics powered by SQL Server.</p>
-          <div class="project-metric-chips" aria-label="Key contributions">
-            <span class="metric-chip">Database design</span>
-            <span class="metric-chip">Query optimization</span>
-            <span class="metric-chip">REST APIs</span>
-          </div>
-          <div class="featured-contribution">
-            <span>MY CONTRIBUTION</span>
-            <p>Contributed to backend development, database design, and SQL query optimization while collaborating cross-functionally on business-aligned solutions.</p>
-          </div>
-          <div class="featured-stack">
-            <span>TECHNOLOGIES</span>
-            <ul><li>ASP.NET MVC</li><li>C#</li><li>SQL Server</li><li>REST API</li></ul>
-          </div>
-          <div class="featured-project-actions">
-            <a class="featured-project-action" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer">Visit Hoossh <span aria-hidden="true">↗</span></a>
-            <button class="featured-project-action featured-project-action--quiet" type="button" data-lightbox="hoossh">Zoom Preview</button>
-            <a class="featured-project-action featured-project-action--quiet" href="#experience">Experience <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="featured-project featured-project--secondary">
-        <div class="featured-project-visual featured-project-visual--weather" data-lightbox="weathersense" tabindex="0" role="button" aria-label="Open high-resolution WeatherSense preview modal">
-          <div class="project-mockup-frame">
-            <div class="mockup-topbar">
-              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="mockup-url">weather-sense-eight.vercel.app</span>
-              <span class="mockup-pill mockup-pill--react">REACT APP</span>
-            </div>
-            <div class="mockup-viewport">
-              <img src="assets/images/weathersense.webp" width="1174" height="707" alt="WeatherSense India weather tracker dashboard preview" class="mockup-img" loading="lazy" decoding="async">
-              <span class="mockup-zoom-pill" aria-hidden="true">Click to Expand</span>
+          <div class="more-project-meta">
+            <ul class="tag-list" aria-label="Digital Clock technologies">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-actions">
+              <a class="text-link" href="https://github.com/sunnyrebel286/Digital-Clock" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://digital-clock-seven-azure.vercel.app" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        </div>
-        <div class="featured-project-content">
-          <p class="featured-project-type">Independent project <span>·</span> Frontend</p>
-          <h3>WeatherSense Tracker</h3>
-          <p class="featured-project-purpose">A responsive weather tracking prototype featuring city lookups across Indian metros, dynamic condition styling, and a simulated 3-day forecast.</p>
-          <div class="project-metric-chips" aria-label="Key features">
-            <span class="metric-chip">City search UI</span>
-            <span class="metric-chip">Simulated 3-day forecast</span>
-            <span class="metric-chip">Responsive layout</span>
+        </article>
+        <article class="more-project-row">
+          <div>
+            <p class="project-kicker">API INTEGRATION</p>
+            <h3>Pixabay Image Browser</h3>
+            <p>Loads photo results from the Pixabay API.</p>
           </div>
-          <div class="featured-contribution">
-            <span>MY CONTRIBUTION</span>
-            <p>Built the responsive React interface, city search workflow, and condition summary cards deployed on Vercel.</p>
+          <div class="more-project-meta">
+            <ul class="tag-list" aria-label="Pixabay Image Browser technologies">
+              <li>React</li>
+              <li>Vite</li>
+              <li>REST API</li>
+            </ul>
+            <div class="project-actions">
+              <a class="text-link" href="https://github.com/sunnyrebel286/PIXABAY-Free-Images-for-Everyone" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://pixabay-free-images-for-everyone.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="featured-stack">
-            <span>TECHNOLOGIES</span>
-            <ul><li>React</li><li>JavaScript</li><li>CSS3</li><li>Vercel</li></ul>
-          </div>
-          <div class="featured-project-actions">
-            <a class="featured-project-action" href="https://weather-sense-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
-            <button class="featured-project-action featured-project-action--quiet" type="button" data-lightbox="weathersense">Zoom Preview</button>
-            <a class="featured-project-action featured-project-action--quiet" href="https://github.com/sunnyrebel286/Weather-sense" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <p class="project-note">Project previews reflect real interfaces from professional roles and deployed public repositories.</p>
-  </section>
-
-  <section class="section projects-section other-projects-section" id="more-projects" aria-labelledby="more-projects-title">
-    <div class="section-heading-row">
-      <div>
-        <div class="section-label"><span aria-hidden="true"></span> OTHER BUILDS</div>
-        <h2 id="more-projects-title">More Projects</h2>
-        <p>Public projects with verified repositories and live demos.</p>
+        </article>
       </div>
-      <a class="text-link" href="https://github.com/sunnyrebel286?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="project-explorer">
-      <article class="project-explorer-entry">
-        <div class="project-explorer-heading">
-          <span class="project-explorer-index" aria-hidden="true">01</span>
-          <div><p class="project-explorer-type">WEB UTILITY</p><h3>Digital Clock</h3></div>
+
+      <div class="github-repos-block">
+        <div class="github-repos-header">
+          <h3>Public GitHub repositories</h3>
+          <span class="github-handle">@sunnyrebel286</span>
         </div>
-        <p class="project-explorer-summary">A browser clock with a switch between 12-hour and 24-hour time.</p>
-        <div class="project-explorer-details">
-          <ul class="project-explorer-tech" aria-label="Technologies used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <nav class="project-explorer-links" aria-label="Digital Clock project links">
-            <a href="https://github.com/sunnyrebel286/Digital-Clock" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
-            <a href="https://digital-clock-seven-azure.vercel.app" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-      </article>
-      <article class="project-explorer-entry">
-        <div class="project-explorer-heading">
-          <span class="project-explorer-index" aria-hidden="true">02</span>
-          <div><p class="project-explorer-type">API INTEGRATION</p><h3>Pixabay Image Browser</h3></div>
-        </div>
-        <p class="project-explorer-summary">A React image browser that loads and displays photo results through the Pixabay API.</p>
-        <div class="project-explorer-details">
-          <ul class="project-explorer-tech" aria-label="Technologies used"><li>React</li><li>JavaScript</li><li>REST API</li></ul>
-          <nav class="project-explorer-links" aria-label="Pixabay Image Browser project links">
-            <a href="https://github.com/sunnyrebel286/PIXABAY-Free-Images-for-Everyone" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
-            <a href="https://pixabay-free-images-for-everyone.vercel.app/" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-      </article>
-      <article class="project-explorer-entry">
-        <div class="project-explorer-heading">
-          <span class="project-explorer-index" aria-hidden="true">03</span>
-          <div><p class="project-explorer-type">PERSONAL PORTFOLIO</p><h3>Earlier Portfolio</h3></div>
-        </div>
-        <p class="project-explorer-summary">An earlier personal portfolio built with HTML, CSS, and JavaScript.</p>
-        <div class="project-explorer-details">
-          <ul class="project-explorer-tech" aria-label="Technologies used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <nav class="project-explorer-links" aria-label="Earlier Portfolio project links">
-            <a href="https://github.com/sunnyrebel286/Sani-s-Portfolio" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
-            <a href="https://sunnyrebel286.github.io/Sani-s-Portfolio/" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-      </article>
+        <div class="github-status" id="github-status" role="status" aria-live="polite">Loading public repositories from GitHub…</div>
+        <div class="github-repo-grid" id="github-repo-grid" hidden></div>
+      </div>
     </div>
   </section>
 
-  <div class="section career-section">
-    <section class="career-column" id="experience" aria-labelledby="experience-title">
-      <div class="section-label"><span aria-hidden="true"></span> PROFESSIONAL EXPERIENCE</div>
-      <h2 id="experience-title">My work and contributions</h2>
+  <section class="section surface-section" id="experience" aria-labelledby="experience-title">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label"><span></span>CAREER</p>
+        <h2 id="experience-title">Experience timeline</h2>
+      </div>
       <ol class="timeline">
         <li class="timeline-item">
-          <div class="timeline-date"><time datetime="2026-02">Feb 2026</time><span>Present</span></div>
-          <div class="timeline-entry">
-            <div class="timeline-heading"><div><h3>Backend Developer</h3><p class="timeline-company">Typesider Pvt. Ltd.</p></div><span class="timeline-place">Noida, UP</span></div>
-            <ul>
-              <li>Sole backend owner of a live gift-card rewards platform (desktop app live; mobile app rolling out), owning end-to-end architecture, API design, and database schema.</li>
-              <li>Designed a rolling-window eligibility engine with dual-server time synchronization for tamper-resistant unlock and expiry logic; building a referral rewards module.</li>
-            </ul>
-            <p class="timeline-tech"><span>TECHNOLOGIES</span> ASP.NET Core · C# · MySQL · EF Core</p>
+          <div class="timeline-period">Feb 2026 – Present</div>
+          <div class="timeline-content">
+            <div class="timeline-top">
+              <div>
+                <h3>Backend Developer</h3>
+                <p class="timeline-company">Typesider Pvt. Ltd.</p>
+              </div>
+              <span class="timeline-location">Noida</span>
+            </div>
+            <p>Sole backend owner of a live gift-card rewards platform; extending it to mobile and building the referral module.</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="timeline-date"><time datetime="2025-07">Jul 2025</time><time datetime="2026-02">Feb 2026</time></div>
-          <div class="timeline-entry">
-            <div class="timeline-heading"><div><h3>Software Developer</h3><p class="timeline-company">Countrees AI Technologies Pvt. Ltd.</p></div><span class="timeline-place">Dehradun</span></div>
-            <ul>
-              <li>Developed desktop applications using C# and .NET Framework (WPF and WinForms) and integrated business logic with clean, maintainable architecture.</li>
-              <li>Contributed to backend development, database design, and SQL query optimization for the HOOSSH CRM platform; awarded Emerging Star of the Month.</li>
-            </ul>
-            <p class="timeline-tech"><span>TECHNOLOGIES</span> C# · .NET Framework · WPF · WinForms · ASP.NET MVC · SQL Server</p>
+          <div class="timeline-period">Jul 2025 – Feb 2026</div>
+          <div class="timeline-content">
+            <div class="timeline-top">
+              <div>
+                <h3>Software Developer</h3>
+                <p class="timeline-company">Countrees AI Technologies Pvt. Ltd.</p>
+              </div>
+              <span class="timeline-location">Dehradun</span>
+            </div>
+            <p>Desktop applications in C# and .NET Framework (WPF, WinForms); business logic with clean OOP; SQL database design and query optimisation; backend work on the HOOSSH CRM.</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="timeline-date"><time datetime="2025-01">Jan 2025</time><time datetime="2025-06">Jun 2025</time></div>
-          <div class="timeline-entry">
-            <div class="timeline-heading"><div><h3>Software Developer Intern</h3><p class="timeline-company">Techoctanet Services Pvt. Ltd.</p></div><span class="timeline-place">Noida, UP</span></div>
-            <ul>
-              <li>Learned and implemented advanced Data Structures &amp; Algorithms including graphs, segment trees, and dynamic programming.</li>
-              <li>Implemented user authentication, search functionality, and a voting system for ranking answers across projects.</li>
-            </ul>
+          <div class="timeline-period">Jan 2025 – Jun 2025</div>
+          <div class="timeline-content">
+            <div class="timeline-top">
+              <div>
+                <h3>Software Developer Intern</h3>
+                <p class="timeline-company">Techoctanet Services Pvt. Ltd.</p>
+              </div>
+              <span class="timeline-location">Noida</span>
+            </div>
+            <p>Graphs, segment trees and dynamic programming; user authentication, search and a voting system that ranks answers.</p>
           </div>
         </li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="career-column education-column" id="education" aria-labelledby="education-title">
-      <div class="section-label"><span aria-hidden="true"></span> EDUCATION &amp; CERTIFICATIONS</div>
-      <h2 id="education-title">Learning and growth</h2>
-      <div class="education-list" aria-label="Education">
-        <article class="education-entry">
-          <div class="education-period"><time datetime="2023">2023</time><span>–</span><time datetime="2025">2025</time></div>
-          <div class="education-content">
+  <section class="section alt-surface-section" id="education" aria-labelledby="education-title">
+    <div class="section-inner credentials-layout">
+      <div>
+        <p class="section-label"><span></span>EDUCATION</p>
+        <h2 id="education-title">Academic background</h2>
+        <div class="credential-list">
+          <article class="credential-card">
+            <span class="mono-index">2023 – 2025</span>
             <h3>Master of Computer Applications (MCA)</h3>
-            <p class="education-institution">Noida Institute of Engineering and Technology (NIET)</p>
-            <p class="education-meta">AKTU <span aria-hidden="true">·</span> CGPA: 8.23</p>
-          </div>
-        </article>
-        <article class="education-entry">
-          <div class="education-period"><time datetime="2019">2019</time><span>–</span><time datetime="2023">2023</time></div>
-          <div class="education-content">
+            <p>Noida Institute of Engineering and Technology (AKTU)</p>
+            <p class="credential-meta">CGPA 8.23</p>
+          </article>
+          <article class="credential-card">
+            <span class="mono-index">2019 – 2023</span>
             <h3>Bachelor of Computer Applications (BCA)</h3>
-            <p class="education-institution">Raj Narain College, Hajipur</p>
-            <p class="education-meta">BRABU <span aria-hidden="true">·</span> CGPA: 8.21</p>
-          </div>
-        </article>
-      </div>
-      <section class="certifications" aria-labelledby="certifications-title">
-        <h3 id="certifications-title">Certifications</h3>
-        <ul class="certification-list">
-          <li><span>Design Thinking for Innovation</span><span class="certification-issuer">Coursera</span></li>
-          <li><span>Software Engineering Fundamentals: Software Development and Testing</span><span class="certification-issuer">Infosys</span></li>
-        </ul>
-        <h3>Recognition &amp; Activities</h3>
-        <ul class="recognition-list">
-          <li>Emerging Star of the Month, HOOSSH</li>
-          <li>Technical Head, Farewell Fest 2024</li>
-          <li>Code Fever Season-3, NIET Ebullience-24</li>
-        </ul>
-      </section>
-      <blockquote class="quote-card"><span aria-hidden="true">“</span><p>Keep learning, keep building.</p><cite>— Sani Kumar</cite></blockquote>
-    </section>
-  </div>
-
-  <section class="github-section" id="github" aria-labelledby="github-title">
-    <div class="github-inner">
-      <div class="github-profile">
-        <div class="section-label section-label--dark"><span aria-hidden="true"></span> GITHUB / OPEN CODE</div>
-        <h2 class="github-section-title" id="github-title">Explore the code</h2>
-        <p class="github-intro">Selected repositories from my public project work.</p>
-        <div class="github-profile-card">
-          <picture>
-            <source srcset="assets/images/profile.webp" type="image/webp">
-            <img class="github-avatar" src="assets/images/profile.jpg" width="48" height="48" alt="" loading="lazy" decoding="async">
-          </picture>
-          <div><h3>sunnyrebel286</h3><a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a></div>
+            <p>Raj Narain College, Hajipur (BRABU)</p>
+            <p class="credential-meta">CGPA 8.21</p>
+          </article>
         </div>
       </div>
-      <section class="github-repositories" aria-labelledby="github-repositories-title">
-        <div class="github-repositories-heading">
-          <h3 id="github-repositories-title">Selected repositories</h3>
-          <a href="https://github.com/sunnyrebel286?tab=repositories" target="_blank" rel="noopener noreferrer">View all <span aria-hidden="true">↗</span></a>
+      <div class="credentials-side">
+        <div>
+          <p class="section-label"><span></span>CERTIFICATIONS</p>
+          <ul class="clean-list">
+            <li>
+              <strong>Design Thinking for Innovation</strong>
+              <span>Coursera</span>
+            </li>
+            <li>
+              <strong>Software Engineering Fundamentals: Software Development and Testing</strong>
+              <span>Infosys</span>
+            </li>
+          </ul>
         </div>
-        <div class="github-repo-list">
-          <article class="github-repo-card">
-            <div class="github-repo-card-heading"><h4><a href="https://github.com/sunnyrebel286/Digital-Clock" target="_blank" rel="noopener noreferrer">Digital-Clock</a></h4><span class="github-repo-language">CSS</span></div>
-            <p>A browser clock with a switch between 12-hour and 24-hour time.</p>
-          </article>
-          <article class="github-repo-card">
-            <div class="github-repo-card-heading"><h4><a href="https://github.com/sunnyrebel286/Weather-sense" target="_blank" rel="noopener noreferrer">Weather-sense</a></h4><span class="github-repo-language">JavaScript</span></div>
-            <p>A city-search weather prototype with a three-day forecast using simulated values.</p>
-          </article>
-          <article class="github-repo-card">
-            <div class="github-repo-card-heading"><h4><a href="https://github.com/sunnyrebel286/PIXABAY-Free-Images-for-Everyone" target="_blank" rel="noopener noreferrer">PIXABAY-Free-Images-for-Everyone</a></h4><span class="github-repo-language">JavaScript</span></div>
-            <p>A React image browser that loads photo results through the Pixabay API.</p>
-          </article>
+        <div>
+          <p class="section-label"><span></span>RECOGNITION &amp; ACTIVITIES</p>
+          <ul class="accent-list">
+            <li>Emerging Star of the Month at HOOSSH</li>
+            <li>Technical Head, Farewell Fest 2024</li>
+            <li>Code Fever Season-3, NIET Ebullience-24</li>
+          </ul>
         </div>
-      </section>
+      </div>
     </div>
   </section>
 
-  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="contact-copy">
-      <div class="section-label"><span aria-hidden="true"></span> GET IN TOUCH</div>
-      <h2 id="contact-title">Let's start<br><span class="text-accent">a conversation.</span></h2>
-      <p>Whether you're hiring for a backend engineering role, discussing API architecture, or looking to collaborate, feel free to reach out.</p>
-
-      <form class="contact-form" id="quick-contact-form" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="contact-name">Your Name</label>
-            <input type="text" id="contact-name" name="name" placeholder="e.g. Alex Smith" required autocomplete="name" aria-describedby="error-name">
-            <p class="field-error" id="error-name" hidden></p>
+  <section class="section surface-section" id="contact" aria-labelledby="contact-title">
+    <div class="section-inner contact-layout">
+      <div class="contact-form-column">
+        <p class="section-label"><span></span>CONTACT</p>
+        <h2 id="contact-title">Start a conversation.</h2>
+        <p class="section-subtitle">Open to full-time backend and software engineering roles. Submitting this form opens a pre-filled draft in your email app — it does not send mail automatically.</p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="contact-email">Your Email</label>
-            <input type="email" id="contact-email" name="email" placeholder="e.g. alex@company.com" required autocomplete="email" aria-describedby="error-email">
-            <p class="field-error" id="error-email" hidden></p>
+          <div class="form-field">
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" required aria-describedby="subject-error">
+            <p class="field-error" id="subject-error" hidden></p>
           </div>
-        </div>
-        <div class="form-group">
-          <label for="contact-subject">Topic / Subject</label>
-          <input type="text" id="contact-subject" name="subject" placeholder="e.g. Backend Developer Role / ASP.NET Project" required aria-describedby="error-subject">
-          <p class="field-error" id="error-subject" hidden></p>
-        </div>
-        <div class="form-group">
-          <label for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" rows="3" placeholder="Tell me about your project, team, or opportunity..." required aria-describedby="error-message"></textarea>
-          <p class="field-error" id="error-message" hidden></p>
-        </div>
-        <p class="form-status" id="contact-form-status" role="alert" aria-live="polite"></p>
-        <div class="form-actions">
-          <button class="button button--primary" type="submit">
-            <span>Open Email Draft</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-          <button class="button button--ghost-surface copy-email-btn" type="button" data-email="sunnyrebel286@gmail.com" aria-label="Copy Sani Kumar's email address">
-            <span>Copy Direct Email</span>
-          </button>
-        </div>
-        <p class="form-note">This form prepares a draft in your default email app using mailto (no server endpoint is configured yet).</p>
-      </form>
-    </div>
-
-    <aside class="contact-cta" aria-labelledby="contact-alternatives-title">
-      <p class="contact-cta-label">DIRECT REACH &amp; NETWORKS</p>
-      <h3 id="contact-alternatives-title">Connect &amp; Collaborate</h3>
-      <p>Available for full-time backend and software engineering roles.</p>
-      <div class="contact-direct-card">
-        <span class="direct-label">PRIMARY EMAIL</span>
-        <a class="direct-email" href="mailto:sunnyrebel286@gmail.com">sunnyrebel286@gmail.com</a>
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error" hidden></p>
+          </div>
+          <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="button button--primary" type="submit">Open email draft</button>
+            <button class="button button--outline-surface" id="copy-email-btn" type="button" data-email="sunnyrebel286@gmail.com">Copy email</button>
+          </div>
+        </form>
       </div>
-      <ul class="contact-alternatives">
-        <li>
-          <a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">
-            <span class="alt-link-text"><strong>LinkedIn</strong> — Professional Network</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">
-            <span class="alt-link-text"><strong>GitHub</strong> — Code Repositories</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="assets/documents/Sani_Kumar_Resume.pdf" download>
-            <span class="alt-link-text"><strong>Resume PDF</strong> — Download CV</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-        </li>
-      </ul>
-    </aside>
+
+      <aside class="contact-card" aria-labelledby="direct-contact-title">
+        <p class="section-label"><span></span>DIRECT LINKS</p>
+        <h3 id="direct-contact-title">Reach Sani directly</h3>
+        <div class="direct-email-box">
+          <span class="detail-label">EMAIL</span>
+          <a href="mailto:sunnyrebel286@gmail.com">sunnyrebel286@gmail.com</a>
+        </div>
+        <ul class="direct-links">
+          <li><a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://x.com/itz_sani_" target="_blank" rel="noopener noreferrer"><span>X</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/__itz_sanii_/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="assets/documents/Sani_Kumar_Resume.pdf" download><span>Download Resume (PDF)</span><span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </aside>
+    </div>
   </section>
-
-  <div class="project-lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-dialog">
-      <div class="lightbox-header">
-        <div class="lightbox-title-wrap">
-          <h2 id="lightbox-title">Platform Preview</h2>
-          <span class="lightbox-tag" id="lightbox-tag">Production Interface</span>
-        </div>
-        <button class="lightbox-close-btn" type="button" id="lightbox-close-btn" aria-label="Close modal preview">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="lightbox-body">
-        <img id="lightbox-img" src="assets/images/typesider.webp" width="1024" height="550" alt="High-resolution interface preview" class="lightbox-img" loading="lazy" decoding="async">
-      </div>
-      <div class="lightbox-footer">
-        <p id="lightbox-desc">Detailed view of the platform interface.</p>
-        <div class="lightbox-actions" id="lightbox-actions">
-          <a id="lightbox-link-primary" class="button button--primary" href="#experience">Read Experience Details</a>
-          <button id="lightbox-btn-close" class="button button--outline" type="button">Close Preview</button>
-        </div>
-      </div>
-    </div>
-  </div>
 </main>
 
 <footer class="site-footer">
-  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">SK</span><span>Sani Kumar</span></a>
-  <nav class="footer-nav" aria-label="Footer navigation">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#code-showcase">Architecture</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="footer-socials">
-    <a href="https://linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="mailto:sunnyrebel286@gmail.com">Email</a>
+  <div class="footer-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">SK</span>
+      <span class="brand-name">Sani Kumar</span>
+    </a>
+    <nav class="footer-socials" aria-label="Footer social links">
+      <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/itz_sani_" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://www.instagram.com/__itz_sanii_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:sunnyrebel286@gmail.com">Email</a>
+    </nav>
+    <a class="back-to-top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
-  <p>© <span id="current-year">2026</span> Sani Kumar. Built for performance and reliability.</p>
 </footer>
 
-<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top of page" hidden>
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
-<div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true">
-  <span class="toast-icon" aria-hidden="true">✓</span>
-  <span class="toast-message">Copied to clipboard!</span>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+  <div class="lightbox-dialog">
+    <div class="lightbox-header">
+      <div>
+        <p class="project-kicker" id="lightbox-kicker"></p>
+        <h2 id="lightbox-title">Project preview</h2>
+      </div>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">×</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-image" src="assets/images/typesider.webp" width="1024" height="550" alt="Project screenshot preview" loading="lazy" decoding="async">
+    </div>
+    <div class="lightbox-footer">
+      <p id="lightbox-caption"></p>
+      <div class="project-actions">
+        <a class="button button--primary button--small" id="lightbox-link" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer" hidden>Open link <span aria-hidden="true">↗</span></a>
+        <button class="button button--outline button--small" id="lightbox-dismiss" type="button">Close</button>
+      </div>
+    </div>
+  </div>
 </div>
 
-<script type="module" src="js/main.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
