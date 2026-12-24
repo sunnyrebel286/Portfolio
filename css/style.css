@@ -131,6 +131,10 @@ a {
   top: -5rem;
   left: 1rem;
   z-index: 200;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
   padding: 0.7rem 1rem;
   border-radius: var(--radius-sm);
   background: var(--gold);
@@ -372,7 +376,8 @@ h4 {
   gap: 2.5rem;
   align-items: center;
   padding: clamp(3rem, 7vw, 6rem) max(var(--gutter), calc((100vw - var(--max-width)) / 2));
-  background: radial-gradient(circle at 82% 20%, rgb(216 185 138 / 12%), transparent 42%), linear-gradient(145deg, #0B1020, #131E38);
+  background-color: #0B1020;
+  background-image: radial-gradient(circle at 82% 20%, rgb(216 185 138 / 12%), transparent 42%), linear-gradient(145deg, #0B1020, #131E38);
   color: var(--paper);
 }
 
@@ -1903,7 +1908,8 @@ h4 {
 
 .case-hero {
   padding: clamp(3rem, 6vw, 4.75rem) var(--gutter);
-  background: radial-gradient(circle at 82% 20%, rgb(216 185 138 / 12%), transparent 42%), linear-gradient(145deg, #0B1020, #131E38);
+  background-color: #0B1020;
+  background-image: radial-gradient(circle at 82% 20%, rgb(216 185 138 / 12%), transparent 42%), linear-gradient(145deg, #0B1020, #131E38);
   color: var(--paper);
 }
 
