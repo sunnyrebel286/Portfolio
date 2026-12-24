@@ -6,6 +6,7 @@ const { execSync } = require('child_process');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const INDEX_HTML_PATH = path.join(ROOT_DIR, 'index.html');
 const NOT_FOUND_HTML_PATH = path.join(ROOT_DIR, '404.html');
+const CASE_STUDIES_DIR = path.join(ROOT_DIR, 'case-studies');
 const CSS_DIR = path.join(ROOT_DIR, 'css');
 const JS_DIR = path.join(ROOT_DIR, 'js');
 const SCRIPTS_DIR = path.join(ROOT_DIR, 'scripts');
@@ -106,7 +107,11 @@ function testNoComments() {
   log('[1/7] Checking source files contain no comments...', colors.bold);
   const violations = [];
 
-  const htmlFiles = [INDEX_HTML_PATH, NOT_FOUND_HTML_PATH].filter((p) => fs.existsSync(p));
+  const htmlFiles = [
+    INDEX_HTML_PATH,
+    NOT_FOUND_HTML_PATH,
+    ...collectFiles(CASE_STUDIES_DIR, '.html'),
+  ].filter((p) => fs.existsSync(p));
   for (const filePath of htmlFiles) {
     const content = fs.readFileSync(filePath, 'utf8');
     const matchIndex = content.indexOf('<!--');
@@ -195,7 +200,11 @@ function testHtmlStructure() {
   if (fs.existsSync(NOT_FOUND_HTML_PATH)) {
     validateTagBalance(NOT_FOUND_HTML_PATH, ['<!doctype html>', '<main', '404']);
   }
-  log('  PASS: index.html and 404.html tags are balanced and required SEO markup is present.', colors.green);
+  const caseStudyFiles = collectFiles(CASE_STUDIES_DIR, '.html');
+  for (const csPath of caseStudyFiles) {
+    validateTagBalance(csPath, ['<!doctype html>', '<main', 'application/ld+json', 'CreativeWork', 'og:image']);
+  }
+  log(`  PASS: index.html, 404.html, and ${caseStudyFiles.length} case study pages are balanced with SEO markup.`, colors.green);
 }
 
 function testInternalAnchors() {
@@ -379,13 +388,84 @@ async function runPlaywrightSmokeTest() {
         throw new Error(`Failed local requests at ${vp.width}px: ${failedRequests.join('; ')}`);
       }
 
+      if (vp.width === 375) {
+        const smallTargets = await page.evaluate(() => {
+          const items = Array.from(document.querySelectorAll('a, button'));
+          const issues = [];
+          for (const el of items) {
+            const style = window.getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden' || el.closest('[hidden]')) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            if (rect.height < 43.5 || rect.width < 43.5) {
+              issues.push(`${el.tagName} "${(el.textContent || '').trim().slice(0, 24)}" (${Math.round(rect.width)}x${Math.round(rect.height)})`);
+            }
+          }
+          return issues;
+        });
+        if (smallTargets.length > 0) {
+          throw new Error(`Tap targets below 44px at 375px: ${smallTargets.join(', ')}`);
+        }
+      }
+
       if (vp.width === 1366) {
+        const checkContrast = async (themeName) => {
+          const lowContrast = await page.evaluate(() => {
+            const parseRgb = (str) => {
+              const m = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+              if (!m) return null;
+              return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+            };
+            const relLum = ({ r, g, b }) => {
+              const f = (c) => {
+                const v = c / 255;
+                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+              };
+              return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+            };
+            const ratio = (c1, c2) => {
+              const l1 = relLum(c1);
+              const l2 = relLum(c2);
+              return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+            };
+            const effectiveBg = (el) => {
+              let node = el;
+              while (node && node.nodeType === 1) {
+                const bg = parseRgb(window.getComputedStyle(node).backgroundColor);
+                if (bg && bg.a >= 0.85) return bg;
+                node = node.parentElement;
+              }
+              return { r: 11, g: 16, b: 32, a: 1 };
+            };
+            const fails = [];
+            for (const el of document.querySelectorAll('.code-panel button, .code-panel a, .button--gold, .button--primary')) {
+              const style = window.getComputedStyle(el);
+              if (style.display === 'none' || style.visibility === 'hidden' || el.closest('[hidden]')) continue;
+              const fg = parseRgb(style.color);
+              const bg = effectiveBg(el);
+              if (fg && bg) {
+                const cr = ratio(fg, bg);
+                if (cr < 4.5) {
+                  fails.push(`${el.id || el.textContent.trim().slice(0, 20)} (${cr.toFixed(2)}:1)`);
+                }
+              }
+            }
+            return fails;
+          });
+          if (lowContrast.length > 0) {
+            throw new Error(`Low contrast controls in ${themeName} theme: ${lowContrast.join(', ')}`);
+          }
+        };
+
+        await checkContrast('initial');
+
         const initialTheme = await page.evaluate(() => document.documentElement.dataset.theme);
         await page.click('#theme-toggle');
         const toggledTheme = await page.evaluate(() => document.documentElement.dataset.theme);
         if (initialTheme === toggledTheme) {
           throw new Error('Theme toggle did not update data-theme');
         }
+        await checkContrast('toggled');
 
         await page.click('.filter-tab[data-filter="databases"]');
         const hiddenBackend = await page.evaluate(() => document.querySelector('.skill-card[data-category="backend"]')?.hasAttribute('hidden'));
@@ -404,6 +484,13 @@ async function runPlaywrightSmokeTest() {
 
         await page.click('button[data-lightbox="typesider"]');
         await page.waitForSelector('#lightbox:not([hidden])', { timeout: 5000 });
+        const lbLoaded = await page.evaluate(() => {
+          const img = document.querySelector('#lightbox-image');
+          return Boolean(img && img.complete && img.naturalWidth > 0);
+        });
+        if (!lbLoaded) {
+          throw new Error('Lightbox image did not finish loading when opened');
+        }
         await page.keyboard.press('Escape');
         await page.waitForSelector('#lightbox[hidden]', { state: 'attached', timeout: 5000 });
 
@@ -412,6 +499,19 @@ async function runPlaywrightSmokeTest() {
 
         await page.click('#copy-email-btn');
         await page.waitForSelector('#toast:not([hidden])', { timeout: 5000 });
+
+        await page.keyboard.press('Tab');
+
+        for (const csRoute of ['case-studies/typesider.html', 'case-studies/hoossh.html']) {
+          const res = await page.goto(`${url}${csRoute}`, { waitUntil: 'networkidle' });
+          if (!res || res.status() !== 200) {
+            throw new Error(`Case study route failed to load: ${csRoute}`);
+          }
+          const csOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+          if (csOverflow) {
+            throw new Error(`Horizontal overflow on ${csRoute} at 1366px`);
+          }
+        }
       }
 
       await context.close();

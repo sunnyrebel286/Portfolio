@@ -109,6 +109,10 @@
       <span class="theme-icon" aria-hidden="true">☼</span>
       <span class="theme-label">Light</span>
     </button>
+    <a class="button button--primary button--small header-resume" href="assets/documents/Sani_Kumar_Resume.pdf" download aria-label="Download resume PDF">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      <span>Resume</span>
+    </a>
   </div>
 </header>
 
@@ -130,12 +134,27 @@
         <span class="typewriter" id="typewriter-text" data-words='["ASP.NET Core Web APIs", "REST APIs and Architecture", "Database and Query Optimization"]'>ASP.NET Core Web APIs</span>
         <span class="cursor-blink" aria-hidden="true">|</span>
       </p>
-      <p class="hero-summary">Building reliable backend APIs, disciplined relational schemas, and maintainable software systems with C#, .NET, and SQL.</p>
+      <p class="hero-summary">I build reliable ASP.NET Core APIs, disciplined relational schemas, and maintainable C# backends for products that need clear contracts and steady data integrity.</p>
+      <p class="currently-line"><strong>Currently:</strong> Building the TypeSider mobile app rollout and referral rewards module at Typesider Pvt. Ltd.</p>
       <div class="hero-actions">
-        <a class="button button--primary" href="#projects">View projects</a>
+        <a class="button button--primary" href="#projects">View work</a>
         <a class="button button--gold" href="assets/documents/Sani_Kumar_Resume.pdf" download>Download resume</a>
         <a class="button button--outline" href="#contact">Contact</a>
       </div>
+      <dl class="proof-strip" aria-label="Verified profile summary">
+        <div class="proof-item">
+          <dt>Current Role</dt>
+          <dd>Backend Dev @ TypeSider</dd>
+        </div>
+        <div class="proof-item">
+          <dt>Core Stack</dt>
+          <dd>C# · .NET · SQL</dd>
+        </div>
+        <div class="proof-item">
+          <dt>MCA CGPA</dt>
+          <dd>8.23 (NIET / AKTU)</dd>
+        </div>
+      </dl>
       <nav class="hero-socials" aria-label="Social links">
         <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -144,10 +163,20 @@
       </nav>
     </div>
     <figure class="hero-portrait-wrap">
-      <picture>
-        <source srcset="assets/images/profile.webp" type="image/webp">
-        <img class="hero-portrait" src="assets/images/profile.jpg" width="634" height="783" alt="Portrait of Sani Kumar, Backend Developer" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="portrait-arch">
+        <picture>
+          <source srcset="assets/images/profile.webp" type="image/webp">
+          <img class="hero-portrait" src="assets/images/profile.jpg" width="634" height="783" alt="Portrait of Sani Kumar, Backend Developer" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="stack-chip stack-chip--top" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>C# &amp; .NET Core</span>
+        </div>
+        <div class="stack-chip stack-chip--bottom" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+          <span>SQL &amp; EF Core</span>
+        </div>
+      </div>
     </figure>
   </section>
 
@@ -418,10 +447,20 @@
 
       <div class="projects-grid">
         <article class="project-card project-card--lead">
-          <button class="project-media" type="button" data-lightbox="typesider" aria-label="Open larger preview of TypeSider Platform">
-            <img src="assets/images/typesider.webp" width="1024" height="550" alt="TypeSider gift-card rewards platform screenshot" loading="lazy" decoding="async">
-            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
-          </button>
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url">TypeSider Desktop App</span>
+              <span class="browser-pill">Live</span>
+            </div>
+            <button class="project-media" type="button" data-lightbox="typesider" aria-label="Open larger preview of TypeSider Platform">
+              <img src="assets/images/typesider.webp" width="1024" height="550" alt="TypeSider gift-card rewards platform screenshot" loading="lazy" decoding="async">
+              <span class="media-zoom-label" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span>Expand</span>
+              </span>
+            </button>
+          </div>
           <div class="project-body">
             <p class="project-kicker">PROFESSIONAL WORK · LIVE</p>
             <h3>TypeSider Platform</h3>
@@ -443,16 +482,27 @@
               <li>EF Core</li>
             </ul>
             <div class="project-actions">
-              <button class="button button--primary button--small" type="button" data-lightbox="typesider">Preview screenshot</button>
+              <a class="button button--primary button--small" href="case-studies/typesider.html">Read case study</a>
+              <button class="button button--outline-surface button--small" type="button" data-lightbox="typesider">Preview screenshot</button>
             </div>
           </div>
         </article>
 
         <article class="project-card">
-          <button class="project-media" type="button" data-lightbox="hoossh" aria-label="Open larger preview of HOOSSH CRM and Field Sales Platform">
-            <img src="assets/images/hoossh.webp" width="1400" height="764" alt="HOOSSH CRM and field sales management platform screenshot" loading="lazy" decoding="async">
-            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
-          </button>
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url">hoossh.com/web/homeweb</span>
+              <span class="browser-pill">CRM</span>
+            </div>
+            <button class="project-media" type="button" data-lightbox="hoossh" aria-label="Open larger preview of HOOSSH CRM and Field Sales Platform">
+              <img src="assets/images/hoossh.webp" width="1400" height="764" alt="HOOSSH CRM and field sales management platform screenshot" loading="lazy" decoding="async">
+              <span class="media-zoom-label" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span>Expand</span>
+              </span>
+            </button>
+          </div>
           <div class="project-body">
             <p class="project-kicker">PROFESSIONAL WORK · 2025 TO 2026</p>
             <h3>HOOSSH CRM and Field Sales Platform</h3>
@@ -473,17 +523,28 @@
               <li>REST API</li>
             </ul>
             <div class="project-actions">
-              <a class="button button--primary button--small" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer">Visit HOOSSH <span aria-hidden="true">↗</span></a>
+              <a class="button button--primary button--small" href="case-studies/hoossh.html">Read case study</a>
+              <a class="button button--outline-surface button--small" href="https://www.hoossh.com/web/homeweb" target="_blank" rel="noopener noreferrer">Visit HOOSSH <span aria-hidden="true">↗</span></a>
               <button class="button button--outline-surface button--small" type="button" data-lightbox="hoossh">Preview</button>
             </div>
           </div>
         </article>
 
         <article class="project-card">
-          <button class="project-media" type="button" data-lightbox="weathersense" aria-label="Open larger preview of WeatherSense">
-            <img src="assets/images/weathersense.webp" width="1174" height="707" alt="WeatherSense weather tracker screenshot" loading="lazy" decoding="async">
-            <span class="media-zoom-label" aria-hidden="true">Expand preview</span>
-          </button>
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url">weather-sense-eight.vercel.app</span>
+              <span class="browser-pill">React</span>
+            </div>
+            <button class="project-media" type="button" data-lightbox="weathersense" aria-label="Open larger preview of WeatherSense">
+              <img src="assets/images/weathersense.webp" width="1174" height="707" alt="WeatherSense weather tracker screenshot" loading="lazy" decoding="async">
+              <span class="media-zoom-label" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span>Expand</span>
+              </span>
+            </button>
+          </div>
           <div class="project-body">
             <p class="project-kicker">INDEPENDENT PROJECT</p>
             <h3>WeatherSense</h3>
