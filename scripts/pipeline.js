@@ -5,8 +5,10 @@ const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const INDEX_HTML_PATH = path.join(ROOT_DIR, 'index.html');
+const RESUME_HTML_PATH = path.join(ROOT_DIR, 'resume.html');
 const NOT_FOUND_HTML_PATH = path.join(ROOT_DIR, '404.html');
 const CASE_STUDIES_DIR = path.join(ROOT_DIR, 'case-studies');
+const SW_JS_PATH = path.join(ROOT_DIR, 'sw.js');
 const CSS_DIR = path.join(ROOT_DIR, 'css');
 const JS_DIR = path.join(ROOT_DIR, 'js');
 const SCRIPTS_DIR = path.join(ROOT_DIR, 'scripts');
@@ -28,6 +30,7 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -109,6 +112,7 @@ function testNoComments() {
 
   const htmlFiles = [
     INDEX_HTML_PATH,
+    RESUME_HTML_PATH,
     NOT_FOUND_HTML_PATH,
     ...collectFiles(CASE_STUDIES_DIR, '.html'),
   ].filter((p) => fs.existsSync(p));
@@ -129,7 +133,11 @@ function testNoComments() {
     }
   }
 
-  const jsFiles = [...collectFiles(JS_DIR, '.js'), ...collectFiles(SCRIPTS_DIR, '.js')];
+  const jsFiles = [
+    ...collectFiles(JS_DIR, '.js'),
+    ...collectFiles(SCRIPTS_DIR, '.js'),
+    ...(fs.existsSync(SW_JS_PATH) ? [SW_JS_PATH] : []),
+  ];
   for (const filePath of jsFiles) {
     const content = fs.readFileSync(filePath, 'utf8');
     const scan = stripStringsFromJs(content);
@@ -197,6 +205,9 @@ function testHtmlStructure() {
     'og:image',
     'twitter:card',
   ]);
+  if (fs.existsSync(RESUME_HTML_PATH)) {
+    validateTagBalance(RESUME_HTML_PATH, ['<!doctype html>', '<main', 'BreadcrumbList', 'manifest.webmanifest']);
+  }
   if (fs.existsSync(NOT_FOUND_HTML_PATH)) {
     validateTagBalance(NOT_FOUND_HTML_PATH, ['<!doctype html>', '<main', '404']);
   }
@@ -263,12 +274,22 @@ function testAssetsAndImageBudget() {
 }
 
 function testJavaScriptSyntax() {
-  log('[5/7] Checking JavaScript syntax across all modules...', colors.bold);
-  const jsFiles = [...collectFiles(JS_DIR, '.js'), ...collectFiles(SCRIPTS_DIR, '.js')];
-  for (const filePath of jsFiles) {
+  log('[5/7] Checking JavaScript syntax and 80 KB JS budget...', colors.bold);
+  const appJsFiles = collectFiles(JS_DIR, '.js');
+  const allJsFiles = [
+    ...appJsFiles,
+    ...collectFiles(SCRIPTS_DIR, '.js'),
+    ...(fs.existsSync(SW_JS_PATH) ? [SW_JS_PATH] : []),
+  ];
+  for (const filePath of allJsFiles) {
     execSync(`node --check "${filePath}"`, { stdio: 'pipe' });
   }
-  log(`  PASS: ${jsFiles.length} JavaScript files passed syntax validation.`, colors.green);
+  const totalAppJsBytes = appJsFiles.reduce((sum, p) => sum + fs.statSync(p).size, 0);
+  const totalAppJsKb = totalAppJsBytes / 1024;
+  if (totalAppJsBytes > 80 * 1024) {
+    throw new Error(`Total JS budget exceeded: ${totalAppJsKb.toFixed(1)} KB > 80 KB`);
+  }
+  log(`  PASS: ${allJsFiles.length} JS files valid; app JS total is ${totalAppJsKb.toFixed(1)} KB (<= 80 KB).`, colors.green);
 }
 
 async function testExternalLinks(required) {
@@ -501,6 +522,91 @@ async function runPlaywrightSmokeTest() {
         await page.waitForSelector('#toast:not([hidden])', { timeout: 5000 });
 
         await page.keyboard.press('Tab');
+
+        await page.locator('#rewards-lab').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => Boolean(document.querySelector('#elig-result')?.textContent?.trim()), { timeout: 5000 });
+        const beforeElig = await page.evaluate(() => document.querySelector('#elig-result')?.textContent || '');
+        await page.locator('#elig-required').fill('6');
+        await page.locator('#elig-required').dispatchEvent('input');
+        const afterElig = await page.evaluate(() => document.querySelector('#elig-result')?.textContent || '');
+        if (beforeElig === afterElig) {
+          throw new Error('Eligibility demo output did not change when controls changed');
+        }
+
+        const serverBefore = await page.evaluate(() => document.querySelector('#tamper-server-time')?.textContent || '');
+        const deviceBefore = await page.evaluate(() => document.querySelector('#tamper-device-time')?.textContent || '');
+        await page.click('#tamper-forward');
+        const serverAfter = await page.evaluate(() => document.querySelector('#tamper-server-time')?.textContent || '');
+        const deviceAfter = await page.evaluate(() => document.querySelector('#tamper-device-time')?.textContent || '');
+        if (deviceBefore === deviceAfter || serverBefore.slice(0, 11) !== serverAfter.slice(0, 11)) {
+          throw new Error('Time-tamper demo did not isolate device clock from server time');
+        }
+
+        await page.click('#api-send-btn');
+        const s200 = await page.evaluate(() => document.querySelector('#api-response-status')?.textContent || '');
+        if (!s200.includes('200')) throw new Error(`Expected 200 mock, got: ${s200}`);
+        await page.click('#api-preset-400');
+        const s400 = await page.evaluate(() => document.querySelector('#api-response-status')?.textContent || '');
+        if (!s400.includes('400')) throw new Error(`Expected 400 mock, got: ${s400}`);
+        await page.click('#api-preset-404');
+        const s404 = await page.evaluate(() => document.querySelector('#api-response-status')?.textContent || '');
+        if (!s404.includes('404')) throw new Error(`Expected 404 mock, got: ${s404}`);
+
+        await page.keyboard.press('Control+k');
+        await page.waitForSelector('#command-palette:not([hidden])', { timeout: 5000 });
+        await page.fill('#palette-input', 'typesider');
+        const optCount = await page.locator('#palette-listbox [role="option"]').count();
+        if (optCount === 0) throw new Error('Command palette filter returned no matches');
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('#command-palette[hidden]', { state: 'attached', timeout: 5000 });
+
+        await page.click('#terminal-trigger');
+        await page.waitForSelector('#terminal-modal:not([hidden])', { timeout: 5000 });
+        await page.fill('#terminal-input', 'help');
+        await page.press('#terminal-input', 'Enter');
+        await page.fill('#terminal-input', 'unknowncmd');
+        await page.press('#terminal-input', 'Enter');
+        const termText = await page.evaluate(() => document.querySelector('#terminal-output')?.textContent || '');
+        if (!termText.includes('Available commands') || !termText.includes('Unknown command')) {
+          throw new Error('Terminal did not respond to help and unknown commands');
+        }
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('#terminal-modal[hidden]', { state: 'attached', timeout: 5000 });
+
+        const swSupported = await page.evaluate(async () => {
+          if (!('serviceWorker' in navigator)) return false;
+          const reg = await navigator.serviceWorker.getRegistration();
+          return Boolean(reg);
+        });
+        if (!swSupported) {
+          throw new Error('Service worker was not registered');
+        }
+
+        const [download] = await Promise.all([
+          page.waitForEvent('download'),
+          page.click('#save-contact-btn'),
+        ]);
+        const vcfPath = await download.path();
+        if (vcfPath) {
+          const vcf = fs.readFileSync(vcfPath, 'utf8');
+          if (!vcf.includes('BEGIN:VCARD') || !vcf.includes('END:VCARD')) {
+            throw new Error('Generated vCard is missing BEGIN:VCARD or END:VCARD');
+          }
+        }
+
+        const resumeRes = await page.goto(`${url}resume.html`, { waitUntil: 'networkidle' });
+        if (!resumeRes || resumeRes.status() !== 200) {
+          throw new Error('resume.html failed to load');
+        }
+        await page.emulateMedia({ media: 'print' });
+        const navHiddenInPrint = await page.evaluate(() => {
+          const hdr = document.querySelector('.site-header');
+          return !hdr || window.getComputedStyle(hdr).display === 'none';
+        });
+        await page.emulateMedia({ media: 'screen' });
+        if (!navHiddenInPrint) {
+          throw new Error('Print CSS did not hide .site-header on resume.html');
+        }
 
         for (const csRoute of ['case-studies/typesider.html', 'case-studies/hoossh.html']) {
           const res = await page.goto(`${url}${csRoute}`, { waitUntil: 'networkidle' });
