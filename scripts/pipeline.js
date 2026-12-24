@@ -1,31 +1,16 @@
-/**
- * Sani Kumar Portfolio - Automated Test & Push Pipeline
- * ------------------------------------------------------
- * Self-contained testing & deployment automation script.
- * Runs:
- *   1. HTML Tag Balance & Semantic Validator
- *   2. Internal Anchor Link Validator
- *   3. Asset & Media Integrity Check (no broken images/scripts)
- *   4. JavaScript Syntax & Runtime Checks
- *   5. Headless Browser End-to-End Smoke Test (Edge Headless)
- *   6. Secure Git Push Pipeline to GitHub Pages
- *
- * Usage:
- *   node scripts/pipeline.js              (Run all automated tests)
- *   node scripts/pipeline.js --push       (Run tests + Push to GitHub)
- *   node scripts/pipeline.js --push <PAT> (Run tests + Push using GitHub Personal Access Token)
- */
-
 const fs = require('fs');
-const os = require('os');
+const http = require('http');
 const path = require('path');
-const { execSync, spawn } = require('child_process');
+const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const INDEX_HTML_PATH = path.join(ROOT_DIR, 'index.html');
-const MAIN_JS_PATH = path.join(ROOT_DIR, 'js', 'main.js');
-const THEME_JS_PATH = path.join(ROOT_DIR, 'js', 'theme-init.js');
-const STYLE_CSS_PATH = path.join(ROOT_DIR, 'css', 'style.css');
+const NOT_FOUND_HTML_PATH = path.join(ROOT_DIR, '404.html');
+const CSS_DIR = path.join(ROOT_DIR, 'css');
+const JS_DIR = path.join(ROOT_DIR, 'js');
+const SCRIPTS_DIR = path.join(ROOT_DIR, 'scripts');
+const IMAGES_DIR = path.join(ROOT_DIR, 'assets', 'images');
+const IMAGE_BUDGET_BYTES = 200 * 1024;
 
 const colors = {
   reset: '\x1b[0m',
@@ -37,66 +22,151 @@ const colors = {
   gray: '\x1b[90m',
 };
 
-function log(msg, color = colors.reset) {
-  console.log(`${color}${msg}${colors.reset}`);
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.pdf': 'application/pdf',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function log(message, color = colors.reset) {
+  console.log(`${color}${message}${colors.reset}`);
 }
 
 function header(title) {
-  console.log('\n' + colors.cyan + '='.repeat(64) + colors.reset);
-  console.log(`${colors.bold}${colors.cyan}  ${title}${colors.reset}`);
-  console.log(colors.cyan + '='.repeat(64) + colors.reset + '\n');
+  log(`\n${'='.repeat(64)}`, colors.cyan);
+  log(`  ${title}`, `${colors.bold}${colors.cyan}`);
+  log(`${'='.repeat(64)}\n`, colors.cyan);
 }
 
-// ============================================================================
-// STAGE 1: HTML STRUCTURE & SYNTAX VALIDATION
-// ============================================================================
-function testHtmlStructure() {
-  log('[1/5] Validating HTML structure & tag balancing...', colors.bold);
-  if (!fs.existsSync(INDEX_HTML_PATH)) {
-    throw new Error(`index.html not found at ${INDEX_HTML_PATH}`);
+function collectFiles(dir, extension) {
+  if (!fs.existsSync(dir)) return [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectFiles(fullPath, extension));
+    } else if (!extension || entry.name.endsWith(extension)) {
+      files.push(fullPath);
+    }
   }
+  return files;
+}
 
-  const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+function stripStringsFromJs(source) {
+  let result = '';
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (ch === "'" || ch === '"' || ch === '`') {
+      const quote = ch;
+      result += ' ';
+      i += 1;
+      while (i < source.length) {
+        if (source[i] === '\\') {
+          i += 2;
+          continue;
+        }
+        if (source[i] === quote) {
+          i += 1;
+          break;
+        }
+        if (source[i] === '\n') result += '\n';
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      return { hasComment: true, index: i };
+    }
+    if (ch === '/' && next === '*') {
+      return { hasComment: true, index: i };
+    }
+    result += ch;
+    i += 1;
+  }
+  return { hasComment: false, stripped: result };
+}
 
-  // Check critical tags
-  const criticalTags = ['<!doctype html>', '<html', '<head', '<body', 'id="projects"', 'id="experience"', 'id="contact"'];
-  for (const tag of criticalTags) {
-    if (!html.toLowerCase().includes(tag.toLowerCase())) {
-      throw new Error(`Missing required structure tag: ${tag}`);
+function lineNumberAt(text, index) {
+  return text.slice(0, index).split('\n').length;
+}
+
+function testNoComments() {
+  log('[1/7] Checking source files contain no comments...', colors.bold);
+  const violations = [];
+
+  const htmlFiles = [INDEX_HTML_PATH, NOT_FOUND_HTML_PATH].filter((p) => fs.existsSync(p));
+  for (const filePath of htmlFiles) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const matchIndex = content.indexOf('<!--');
+    if (matchIndex !== -1) {
+      violations.push(`${path.relative(ROOT_DIR, filePath)}:${lineNumberAt(content, matchIndex)} (HTML comment)`);
     }
   }
 
-  // Tag balancer
-  const voidTags = new Set([
-    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-    'meta', 'param', 'source', 'track', 'wbr', '!doctype'
-  ]);
+  const cssFiles = collectFiles(CSS_DIR, '.css');
+  for (const filePath of cssFiles) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const matchIndex = content.indexOf('/*');
+    if (matchIndex !== -1) {
+      violations.push(`${path.relative(ROOT_DIR, filePath)}:${lineNumberAt(content, matchIndex)} (CSS comment)`);
+    }
+  }
 
+  const jsFiles = [...collectFiles(JS_DIR, '.js'), ...collectFiles(SCRIPTS_DIR, '.js')];
+  for (const filePath of jsFiles) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const scan = stripStringsFromJs(content);
+    if (scan.hasComment) {
+      violations.push(`${path.relative(ROOT_DIR, filePath)}:${lineNumberAt(content, scan.index)} (JS comment)`);
+    }
+  }
+
+  if (violations.length > 0) {
+    throw new Error(`Comments detected in source files:\n  - ${violations.join('\n  - ')}`);
+  }
+
+  log(`  PASS: 0 comments found across ${htmlFiles.length} HTML, ${cssFiles.length} CSS, and ${jsFiles.length} JS files.`, colors.green);
+}
+
+function validateTagBalance(filePath, requiredTokens = []) {
+  const html = fs.readFileSync(filePath, 'utf8');
+  const lowerHtml = html.toLowerCase();
+  for (const token of requiredTokens) {
+    if (!lowerHtml.includes(token.toLowerCase())) {
+      throw new Error(`${path.basename(filePath)} missing required token: ${token}`);
+    }
+  }
+
+  const voidTags = new Set([
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+    'link', 'meta', 'param', 'source', 'track', 'wbr', '!doctype',
+  ]);
   const stack = [];
-  const tagRegex = /<\/?([a-zA-Z0-9\-]+)([^>]*?)>/g;
+  const tagRegex = /<\/?([a-zA-Z0-9-]+)([^>]*?)>/g;
   let match;
-  let lineCount = 1;
-  let lastIndex = 0;
 
   while ((match = tagRegex.exec(html)) !== null) {
     const [fullTag, tagName] = match;
     const lowerTag = tagName.toLowerCase();
-
-    // calculate line number
-    const sub = html.slice(lastIndex, match.index);
-    lineCount += (sub.match(/\n/g) || []).length;
-    lastIndex = match.index;
-
-    if (fullTag.startsWith('<!--') || fullTag.endsWith('/>')) continue;
-    if (voidTags.has(lowerTag)) continue;
+    if (fullTag.endsWith('/>') || voidTags.has(lowerTag)) continue;
 
     if (fullTag.startsWith('</')) {
-      if (stack.length === 0) {
-        throw new Error(`Unexpected closing tag </${lowerTag}> at line ~${lineCount}`);
-      }
       const last = stack.pop();
       if (last !== lowerTag) {
-        throw new Error(`Tag mismatch at line ~${lineCount}: Expected </${last}>, but got </${lowerTag}>`);
+        const line = lineNumberAt(html, match.index);
+        throw new Error(`${path.basename(filePath)} line ${line}: expected </${last || 'none'}>, found </${lowerTag}>`);
       }
     } else {
       stack.push(lowerTag);
@@ -104,370 +174,259 @@ function testHtmlStructure() {
   }
 
   if (stack.length > 0) {
-    throw new Error(`Unclosed tags remaining in index.html: ${stack.join(', ')}`);
+    throw new Error(`${path.basename(filePath)} has unclosed tags: ${stack.join(', ')}`);
   }
-
-  log(`  ${colors.green}✓ HTML tags 100% balanced with zero structural errors.${colors.reset}`);
 }
 
-// ============================================================================
-// STAGE 2: INTERNAL ANCHOR & ID VALIDATION
-// ============================================================================
+function testHtmlStructure() {
+  log('[2/7] Validating HTML structure and tag balance...', colors.bold);
+  validateTagBalance(INDEX_HTML_PATH, [
+    '<!doctype html>',
+    '<html',
+    '<head',
+    '<body',
+    'id="projects"',
+    'id="experience"',
+    'id="contact"',
+    'application/ld+json',
+    'og:image',
+    'twitter:card',
+  ]);
+  if (fs.existsSync(NOT_FOUND_HTML_PATH)) {
+    validateTagBalance(NOT_FOUND_HTML_PATH, ['<!doctype html>', '<main', '404']);
+  }
+  log('  PASS: index.html and 404.html tags are balanced and required SEO markup is present.', colors.green);
+}
+
 function testInternalAnchors() {
-  log('[2/5] Validating internal anchor links (#id)...', colors.bold);
+  log('[3/7] Validating internal anchor links...', colors.bold);
   const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-
-  const idRegex = /\sid=["']([^"']+)["']/g;
   const existingIds = new Set();
-  let idMatch;
-  while ((idMatch = idRegex.exec(html)) !== null) {
-    existingIds.add(idMatch[1]);
+  for (const match of html.matchAll(/\sid=["']([^"']+)["']/g)) {
+    existingIds.add(match[1]);
   }
 
-  const anchorRegex = /href=["']#([^"']+)["']/g;
-  let anchorMatch;
-  const verifiedAnchors = [];
-
-  while ((anchorMatch = anchorRegex.exec(html)) !== null) {
-    const targetId = anchorMatch[1];
+  const verified = [];
+  for (const match of html.matchAll(/href=["']#([^"']+)["']/g)) {
+    const targetId = match[1];
     if (!existingIds.has(targetId)) {
-      throw new Error(`Broken anchor link: href="#${targetId}" targets non-existent element id="${targetId}"`);
+      throw new Error(`Broken anchor link href="#${targetId}"`);
     }
-    verifiedAnchors.push(targetId);
+    verified.push(targetId);
   }
-
-  log(`  ${colors.green}✓ All ${verifiedAnchors.length} internal navigation anchors map to valid sections.${colors.reset}`);
+  log(`  PASS: All ${verified.length} internal anchors target valid element IDs.`, colors.green);
 }
 
-// ============================================================================
-// STAGE 3: ASSETS & MEDIA INTEGRITY
-// ============================================================================
-function testAssetsIntegrity() {
-  log('[3/5] Validating assets, stylesheets, scripts & screenshots...', colors.bold);
+function testAssetsAndImageBudget() {
+  log('[4/7] Validating referenced assets and 200 KB image budget...', colors.bold);
   const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-
-  // Verify CSS and JS files exist
-  const coreFiles = [
-    { name: 'CSS Stylesheet', path: STYLE_CSS_PATH },
-    { name: 'Theme Init Script', path: THEME_JS_PATH },
-    { name: 'Main JS Script', path: MAIN_JS_PATH }
-  ];
-
-  for (const f of coreFiles) {
-    if (!fs.existsSync(f.path)) {
-      throw new Error(`Required file missing: ${f.name} at ${f.path}`);
-    }
-    const stat = fs.statSync(f.path);
-    if (stat.size === 0) {
-      throw new Error(`Required file is empty: ${f.name} at ${f.path}`);
-    }
+  const refs = new Set();
+  for (const match of html.matchAll(/(?:src|href|srcset)=["'](assets\/[^"'\s]+|css\/[^"']+|js\/[^"']+)["']/g)) {
+    refs.add(match[1]);
   }
 
-  // Find all local src="..." attributes
-  const srcRegex = /src=["'](assets\/[^"']+)["']/g;
-  let match;
-  const localAssets = [];
-
-  while ((match = srcRegex.exec(html)) !== null) {
-    const assetRelPath = match[1];
-    const fullPath = path.join(ROOT_DIR, assetRelPath.replace(/\//g, path.sep));
+  for (const relPath of refs) {
+    const fullPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(fullPath)) {
-      throw new Error(`Missing asset referenced in index.html: ${assetRelPath}`);
+      throw new Error(`Missing referenced file: ${relPath}`);
     }
-    const stat = fs.statSync(fullPath);
-    if (stat.size === 0) {
-      throw new Error(`Asset file is empty (0 bytes): ${assetRelPath}`);
+    if (fs.statSync(fullPath).size === 0) {
+      throw new Error(`Empty referenced file: ${relPath}`);
     }
-    localAssets.push({ rel: assetRelPath, size: stat.size });
   }
 
-  log(`  ${colors.green}✓ All ${localAssets.length} referenced media assets exist & verified non-empty.${colors.reset}`);
-  localAssets.forEach(a => {
-    log(`    • ${a.rel} (${(a.size / 1024).toFixed(1)} KB)`, colors.gray);
+  const images = collectFiles(IMAGES_DIR).filter((p) => /\.(png|jpe?g|webp|avif|gif)$/i.test(p));
+  const oversized = [];
+  for (const imagePath of images) {
+    const size = fs.statSync(imagePath).size;
+    const rel = path.relative(ROOT_DIR, imagePath);
+    log(`    - ${rel} (${(size / 1024).toFixed(1)} KB)`, colors.gray);
+    if (size > IMAGE_BUDGET_BYTES) {
+      oversized.push(`${rel} (${(size / 1024).toFixed(1)} KB > 200 KB)`);
+    }
+  }
+
+  if (oversized.length > 0) {
+    throw new Error(`Image budget exceeded:\n  - ${oversized.join('\n  - ')}`);
+  }
+
+  log(`  PASS: All ${refs.size} referenced assets exist and all ${images.length} images are <= 200 KB.`, colors.green);
+}
+
+function testJavaScriptSyntax() {
+  log('[5/7] Checking JavaScript syntax across all modules...', colors.bold);
+  const jsFiles = [...collectFiles(JS_DIR, '.js'), ...collectFiles(SCRIPTS_DIR, '.js')];
+  for (const filePath of jsFiles) {
+    execSync(`node --check "${filePath}"`, { stdio: 'pipe' });
+  }
+  log(`  PASS: ${jsFiles.length} JavaScript files passed syntax validation.`, colors.green);
+}
+
+async function testExternalLinks(required) {
+  log('[6/7] Checking external links return HTTP 200...', colors.bold);
+  const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  const urls = new Set();
+  for (const match of html.matchAll(/<[^>]+href=["'](https?:\/\/[^"']+)["'][^>]*>/gi)) {
+    const [fullTag, url] = match;
+    if (/rel=["']preconnect["']/i.test(fullTag)) continue;
+    urls.add(url);
+  }
+
+  const failures = [];
+  for (const url of urls) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const response = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+      if (response.status !== 200) {
+        failures.push(`${response.status} ${url}`);
+      } else {
+        log(`    200 ${url}`, colors.gray);
+      }
+    } catch (err) {
+      failures.push(`ERR ${url} (${err.message})`);
+    }
+  }
+
+  if (failures.length > 0) {
+    if (!required) {
+      log(`  SKIP: External link check could not verify all URLs (offline or blocked): ${failures.length} failed.`, colors.yellow);
+      return;
+    }
+    throw new Error(`External links failed:\n  - ${failures.join('\n  - ')}`);
+  }
+
+  log(`  PASS: All ${urls.size} external links returned HTTP 200.`, colors.green);
+}
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const cleanUrl = (req.url || '/').split('?')[0];
+      let filePath = path.join(ROOT_DIR, cleanUrl === '/' ? 'index.html' : cleanUrl);
+      if (!filePath.startsWith(ROOT_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(ROOT_DIR, '404.html');
+        res.statusCode = 404;
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      resolve({ server, url: `http://127.0.0.1:${address.port}/` });
+    });
   });
 }
 
-// ============================================================================
-// STAGE 4: JAVASCRIPT SYNTAX & CODE CHECKS
-// ============================================================================
-function testJavaScriptSyntax() {
-  log('[4/5] Checking JavaScript syntax & runtime integrity...', colors.bold);
+async function runPlaywrightSmokeTest() {
+  log('[7/7] Running Playwright smoke test (375, 768, 1366 px)...', colors.bold);
+  let playwright;
   try {
-    execSync(`node -c "${MAIN_JS_PATH}"`, { stdio: 'pipe' });
-    execSync(`node -c "${THEME_JS_PATH}"`, { stdio: 'pipe' });
-    log(`  ${colors.green}✓ JavaScript syntax clean (0 syntax errors in main.js & theme-init.js).${colors.reset}`);
-  } catch (err) {
-    throw new Error(`JavaScript syntax error: ${err.message}`);
-  }
-}
-
-// ============================================================================
-// STAGE 5: HEADLESS BROWSER E2E SMOKE TEST
-// ============================================================================
-async function runBrowserSmokeTest() {
-  log('[5/5] Running Headless Browser E2E smoke test...', colors.bold);
-
-  const edgePaths = [
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
-  ];
-
-  const edgePath = edgePaths.find(p => fs.existsSync(p));
-  if (!edgePath) {
-    log(`  ${colors.yellow}⚠ Edge binary not found for CDP test, skipping headless browser test.${colors.reset}`);
+    playwright = require('playwright');
+  } catch {
+    log('  SKIP: playwright package not installed locally; install in CI or dev environment to run browser smoke checks.', colors.yellow);
     return;
   }
 
-  const port = 9333;
-  const userDataDir = path.join(ROOT_DIR, '.tmp-edge-profile');
-  if (fs.existsSync(userDataDir)) {
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
-  }
-  fs.mkdirSync(userDataDir, { recursive: true });
-  const fileUrl = `file:///${INDEX_HTML_PATH.replace(/\\/g, '/')}`;
-  const edgeProc = spawn(edgePath, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-first-run',
-    '--no-default-browser-check',
-    `--user-data-dir=${userDataDir}`,
-    `--remote-debugging-port=${port}`,
-    '--window-size=1280,800',
-    fileUrl
-  ], { stdio: 'ignore' });
+  const { server, url } = await startStaticServer();
+  const browser = await playwright.chromium.launch({ headless: true });
 
   try {
-    let targets = null;
-    for (let attempt = 0; attempt < 25; attempt++) {
-      await new Promise(r => setTimeout(r, 400));
-      try {
-        const res = await fetch(`http://127.0.0.1:${port}/json`);
-        if (res.ok) {
-          targets = await res.json();
-          if (targets.some(t => t.type === 'page')) break;
-        }
-      } catch (_) {
-        // Edge CDP still starting
+    const viewports = [
+      { width: 375, height: 812 },
+      { width: 768, height: 1024 },
+      { width: 1366, height: 768 },
+    ];
+
+    for (const vp of viewports) {
+      const context = await browser.newContext({ viewport: vp });
+      const page = await context.newPage();
+      const consoleErrors = [];
+      const failedRequests = [];
+
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') consoleErrors.push(msg.text());
+      });
+      page.on('requestfailed', (req) => {
+        if (req.url().startsWith(url)) failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
+      });
+
+      await page.goto(url, { waitUntil: 'networkidle' });
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      if (overflow) {
+        throw new Error(`Horizontal overflow detected at ${vp.width}px`);
       }
-    }
+      if (consoleErrors.length > 0) {
+        throw new Error(`Console errors at ${vp.width}px: ${consoleErrors.join('; ')}`);
+      }
+      if (failedRequests.length > 0) {
+        throw new Error(`Failed local requests at ${vp.width}px: ${failedRequests.join('; ')}`);
+      }
 
-    const page = targets && targets.find(t => t.type === 'page');
-
-    if (!page) {
-      throw new Error('Could not attach to headless Edge page target.');
-    }
-
-    const ws = new WebSocket(page.webSocketDebuggerUrl);
-    let id = 1;
-    const send = (method, params = {}) => new Promise((resolve) => {
-      const curId = id++;
-      const handler = (msg) => {
-        const data = JSON.parse(msg.data);
-        if (data.id === curId) {
-          ws.removeEventListener('message', handler);
-          resolve(data.result);
-        }
-      };
-      ws.addEventListener('message', handler);
-      ws.send(JSON.stringify({ id: curId, method, params }));
-    });
-
-    await new Promise((resolve, reject) => {
-      ws.onopen = resolve;
-      ws.onerror = reject;
-    });
-    await send('Page.enable');
-    await send('Runtime.enable');
-    await send('Page.navigate', { url: fileUrl });
-    await new Promise(r => setTimeout(r, 1500));
-
-    // Scroll through lazy images so the browser loads all of them
-    await send('Runtime.evaluate', {
-      awaitPromise: true,
-      expression: `(async () => {
-        const imgs = Array.from(document.querySelectorAll('img'));
-        for (const img of imgs) {
-          img.scrollIntoView({ behavior: 'instant', block: 'center' });
-          await new Promise(r => setTimeout(r, 150));
-        }
-        window.scrollTo(0, 0);
-        await Promise.all(imgs.map(img => {
-          if (img.complete) return Promise.resolve();
-          return new Promise(res => {
-            img.addEventListener('load', res, { once: true });
-            img.addEventListener('error', res, { once: true });
-            setTimeout(res, 2500);
-          });
-        }));
-      })()`
-    });
-
-    // Check title, images, clock, theme toggle, simulation, and lightbox
-    const evalRes = await send('Runtime.evaluate', {
-      returnByValue: true,
-      expression: `(() => {
-        const title = document.title;
-        const imgs = Array.from(document.querySelectorAll('img')).map(img => ({
-          src: img.getAttribute('src'),
-          complete: img.complete,
-          naturalWidth: img.naturalWidth
-        }));
-        const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0);
-
-        const clockEl = document.querySelector('#hero-live-clock');
-        const clockText = clockEl ? clockEl.textContent.trim() : '';
-
-        const themeBtn = document.querySelector('#theme-toggle');
-        const initialTheme = document.documentElement.dataset.theme;
-        if (themeBtn) themeBtn.click();
-        const toggledTheme = document.documentElement.dataset.theme;
-        if (themeBtn) themeBtn.click();
-
-        const simBtn = document.querySelector('#run-api-test-btn');
-        if (simBtn) simBtn.click();
-
-        const lbTrigger = document.querySelector('[data-lightbox]');
-        let lightboxOpened = false;
-        let lightboxClosed = false;
-        if (lbTrigger) {
-          lbTrigger.click();
-          const lb = document.querySelector('#project-lightbox');
-          lightboxOpened = !!(lb && !lb.hidden);
-          const closeBtn = document.querySelector('#lightbox-btn-close');
-          if (closeBtn) closeBtn.click();
-          lightboxClosed = !!(lb && lb.hidden);
+      if (vp.width === 1366) {
+        const initialTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        await page.click('#theme-toggle');
+        const toggledTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        if (initialTheme === toggledTheme) {
+          throw new Error('Theme toggle did not update data-theme');
         }
 
-        return {
-          title,
-          imgCount: imgs.length,
-          brokenImgs,
-          clockText,
-          themeToggled: initialTheme !== toggledTheme,
-          hasSimBtn: !!simBtn,
-          lightboxOpened,
-          lightboxClosed
-        };
-      })()`
-    });
+        await page.click('[data-lightbox="typesider"]');
+        await page.waitForSelector('#project-lightbox:not([hidden])');
+        await page.keyboard.press('Escape');
+        const lbHidden = await page.evaluate(() => document.querySelector('#project-lightbox')?.hasAttribute('hidden'));
+        if (!lbHidden) {
+          throw new Error('Lightbox did not close on Escape');
+        }
 
-    const summary = evalRes?.result?.value;
-    if (!summary || !summary.title) {
-      throw new Error('Page failed to render title.');
-    }
-    log(`  Page Title: "${summary.title}"`, colors.gray);
+        await page.click('#quick-contact-form button[type="submit"]');
+        const errorVisible = await page.evaluate(() => !document.querySelector('#error-name')?.hasAttribute('hidden'));
+        if (!errorVisible) {
+          throw new Error('Contact form validation did not reveal inline error');
+        }
 
-    if (summary.brokenImgs.length > 0) {
-      throw new Error(`Broken images detected: ${summary.brokenImgs.map(i => i.src).join(', ')}`);
-    }
-    if (!summary.themeToggled) {
-      throw new Error('Theme toggle did not change data-theme attribute.');
-    }
-    if (!summary.hasSimBtn) {
-      throw new Error('API simulation button #run-api-test-btn not found.');
-    }
-    if (!summary.lightboxOpened || !summary.lightboxClosed) {
-      throw new Error(`Lightbox check failed (opened=${summary.lightboxOpened}, closed=${summary.lightboxClosed}).`);
+        await page.click('.copy-email-btn');
+        const toastVisible = await page.evaluate(() => document.querySelector('#toast')?.classList.contains('is-visible'));
+        if (!toastVisible) {
+          throw new Error('Copy email button did not trigger toast feedback');
+        }
+      }
+
+      await context.close();
     }
 
-    await new Promise(r => setTimeout(r, 400));
-
-    ws.close();
-    edgeProc.kill();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
-
-    log(`  ${colors.green}✓ Headless browser smoke test PASSED (${summary.imgCount} images loaded, theme toggle, simulation & lightbox verified).${colors.reset}`);
-  } catch (err) {
-    edgeProc.kill();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
-    throw new Error(`Headless browser test failed: ${err.message}`);
+    log('  PASS: Playwright smoke test passed across 375, 768, and 1366 px viewports.', colors.green);
+  } finally {
+    await browser.close();
+    server.close();
   }
 }
 
-// ============================================================================
-// STAGE 6: SECURE GIT PUSH PIPELINE
-// ============================================================================
-async function executeGitPush(tokenArg) {
-  header('GIT DEPLOYMENT PIPELINE');
-
-  let token = tokenArg || process.env.GITHUB_TOKEN || process.env.GITHUB_PAT || '';
-
-  const status = execSync('git status --porcelain', { cwd: ROOT_DIR }).toString().trim();
-  if (status) {
-    log('Staging uncommitted changes...', colors.yellow);
-    execSync('git add -A', { cwd: ROOT_DIR });
-    execSync('git commit -m "Automated update via deployment pipeline"', { cwd: ROOT_DIR });
-    log(`  ${colors.green}✓ Changes committed locally.${colors.reset}`);
-  } else {
-    log('Working tree clean, no uncommitted changes.', colors.gray);
-  }
-
-  // Push logic
-  log('\nAttempting to push to origin/main...', colors.bold);
-
-  if (token) {
-    log('Authenticating with provided GitHub Token...', colors.cyan);
-    const authedRemote = `https://sunnyrebel286:${token}@github.com/sunnyrebel286/Portfolio.git`;
-    try {
-      execSync(`git push "${authedRemote}" main:main`, { cwd: ROOT_DIR, stdio: 'pipe' });
-      log(`\n${colors.bold}${colors.green}🎉 PUSH SUCCESSFUL!${colors.reset}`);
-      log(`${colors.green}Your updates are now live on GitHub and GitHub Pages will deploy automatically.${colors.reset}`);
-      log(`Live Site: https://sunnyrebel286.github.io/Portfolio/`, colors.cyan);
-      log(`Actions:   https://github.com/sunnyrebel286/Portfolio/actions`, colors.gray);
-      return;
-    } catch (err) {
-      log(`${colors.red}Push failed with provided token: ${err.message}${colors.reset}`);
-    }
-  }
-
-  // Attempt regular push
-  try {
-    execSync('git push origin main', { cwd: ROOT_DIR, stdio: 'pipe' });
-    log(`\n${colors.bold}${colors.green}🎉 PUSH SUCCESSFUL!${colors.reset}`);
-    log(`Live Site: https://sunnyrebel286.github.io/Portfolio/`, colors.cyan);
-  } catch (err) {
-    log(`\n${colors.yellow}NOTICE: Direct push failed due to Windows Credential Manager account conflict.${colors.reset}`);
-    log(`\n${colors.bold}HOW TO PUSH FROM HERE IN ONE COMMAND:${colors.reset}`);
-    log(`Run the pipeline with your GitHub Personal Access Token (PAT):`, colors.cyan);
-    log(`  node scripts/pipeline.js --push <YOUR_GITHUB_TOKEN>`, colors.bold + colors.green);
-    log(`\nOr in PowerShell:`, colors.cyan);
-    log(`  $env:GITHUB_TOKEN="ghp_..."; node scripts/pipeline.js --push`, colors.gray);
-    log(`\nTo generate a token (1 minute, select 'repo' scope):`, colors.gray);
-    log(`  https://github.com/settings/tokens/new?scopes=repo&description=Portfolio-Deploy\n`, colors.cyan);
-  }
-}
-
-// ============================================================================
-// MAIN PIPELINE EXECUTION
-// ============================================================================
 async function run() {
-  header('SANI KUMAR PORTFOLIO — QUALITY & DEPLOYMENT PIPELINE');
+  header('SANI KUMAR PORTFOLIO - QUALITY GATE PIPELINE');
+  const args = new Set(process.argv.slice(2));
+  const requireLinks = args.has('--check-links') || Boolean(process.env.CI);
 
   try {
+    testNoComments();
     testHtmlStructure();
     testInternalAnchors();
-    testAssetsIntegrity();
+    testAssetsAndImageBudget();
     testJavaScriptSyntax();
-    await runBrowserSmokeTest();
+    await testExternalLinks(requireLinks);
+    await runPlaywrightSmokeTest();
 
-    log(`\n${colors.bold}${colors.green}================================================================${colors.reset}`);
-    log(`${colors.bold}${colors.green}  ALL 5 STAGE QUALITY CHECKS PASSED (100% HEALTHY)             ${colors.reset}`);
-    log(`${colors.bold}${colors.green}================================================================${colors.reset}\n`);
-
-    const args = process.argv.slice(2);
-    const pushFlagIndex = args.findIndex(a => a === '--push' || a === '-p');
-
-    if (pushFlagIndex !== -1) {
-      const tokenArg = args[pushFlagIndex + 1];
-      await executeGitPush(tokenArg);
-    } else {
-      log('To deploy to GitHub, run:', colors.cyan);
-      log('  node scripts/pipeline.js --push <YOUR_GITHUB_TOKEN>', colors.bold + colors.yellow);
-      log('Or execute pipeline.bat\n', colors.gray);
-    }
-
+    log('\nALL QUALITY CHECKS COMPLETED.', `${colors.bold}${colors.green}`);
   } catch (err) {
-    log(`\n${colors.bold}${colors.red}❌ PIPELINE ERROR:${colors.reset} ${err.message}\n`);
+    log(`\nPIPELINE FAILED: ${err.message}\n`, `${colors.bold}${colors.red}`);
     process.exit(1);
   }
 }

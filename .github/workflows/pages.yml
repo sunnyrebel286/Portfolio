@@ -1,4 +1,4 @@
-name: Deploy portfolio to GitHub Pages
+name: Test and deploy portfolio
 
 on:
   push:
@@ -16,13 +16,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Run quality gate pipeline
+        env:
+          CI: 'true'
+        run: node scripts/pipeline.js --check-links
+
   deploy:
+    needs: test
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -33,3 +50,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live site
+        run: |
+          url="https://sunnyrebel286.github.io/Portfolio/"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -L -o page.html -w "%{http_code}" "$url?v=$GITHUB_SHA-$i")
+            if [ "$code" = "200" ] && grep -q "Sani Kumar" page.html; then
+              echo "Live OK ($code)"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Live check failed (last status $code)"
+          exit 1
