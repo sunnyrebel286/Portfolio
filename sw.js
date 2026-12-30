@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'portfolio-v5';
+const CACHE_VERSION = 'portfolio-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,6 +11,8 @@ const APP_SHELL = [
   './js/features/rewards-lab.js',
   './js/features/command-palette.js',
   './js/features/terminal.js',
+  './js/features/hero-3d.js',
+  './js/features/playground.js',
   './manifest.webmanifest',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
