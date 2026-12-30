@@ -189,7 +189,7 @@ const initNavigation = () => {
     }
   });
 
-  window.matchMedia('(min-width: 860px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', (event) => {
     if (event.matches) closeMenu();
   });
 
