@@ -92,9 +92,8 @@ export const initHero3D = (reducedMotion) => {
   let angle = 0.4;
 
   const resize = () => {
-    const rect = hero.getBoundingClientRect();
-    width = Math.max(1, Math.floor(rect.width));
-    height = Math.max(1, Math.floor(rect.height));
+    width = Math.max(1, window.innerWidth);
+    height = Math.max(1, window.innerHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -113,15 +112,18 @@ export const initHero3D = (reducedMotion) => {
     smoothMouseY += (targetMouseY - smoothMouseY) * 0.06;
 
     const isWide = width >= 860;
-    const cx = isWide ? width * 0.72 : width * 0.5;
-    const cy = isWide ? height * 0.52 : height * 0.58;
-    const scale = Math.min(width, height) * (isWide ? 1.08 : 0.92);
-    const rx = 0.34 + smoothMouseY * 0.28 + scrollTilt;
-    const ry = angle + smoothMouseX * 0.42;
+    const isLight = document.documentElement.dataset.theme === 'light';
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+    const scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const cx = isWide ? width * (0.72 - Math.sin(scrollProgress * Math.PI * 2) * 0.22) : width * 0.5;
+    const cy = isWide ? height * (0.5 + Math.cos(scrollProgress * Math.PI * 2) * 0.08) : height * 0.52;
+    const scale = Math.min(width, height) * (isWide ? 1.18 : 0.98);
+    const rx = 0.34 + smoothMouseY * 0.28 + scrollTilt * 1.4;
+    const ry = angle + smoothMouseX * 0.42 + scrollProgress * Math.PI * 2.2;
 
-    const halo = ctx.createRadialGradient(cx, cy, scale * 0.03, cx, cy, scale * 0.62);
-    halo.addColorStop(0, 'rgba(79, 140, 255, 0.20)');
-    halo.addColorStop(0.55, 'rgba(226, 195, 145, 0.08)');
+    const halo = ctx.createRadialGradient(cx, cy, scale * 0.03, cx, cy, scale * 0.72);
+    halo.addColorStop(0, isLight ? 'rgba(31, 69, 163, 0.14)' : 'rgba(79, 140, 255, 0.22)');
+    halo.addColorStop(0.55, isLight ? 'rgba(122, 91, 42, 0.07)' : 'rgba(226, 195, 145, 0.10)');
     halo.addColorStop(1, 'rgba(8, 12, 23, 0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, width, height);
@@ -197,31 +199,22 @@ export const initHero3D = (reducedMotion) => {
     if (reducedMotion) drawFrame();
   }, { passive: true });
 
-  hero.addEventListener('pointermove', (event) => {
-    const rect = hero.getBoundingClientRect();
-    targetMouseX = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-    targetMouseY = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+  window.addEventListener('pointermove', (event) => {
+    targetMouseX = (event.clientX / Math.max(1, width) - 0.5) * 2;
+    targetMouseY = (event.clientY / Math.max(1, height) - 0.5) * 2;
   }, { passive: true });
 
-  hero.addEventListener('pointerleave', () => {
+  document.addEventListener('pointerleave', () => {
     targetMouseX = 0;
     targetMouseY = 0;
   }, { passive: true });
 
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      active = entries.some((e) => e.isIntersecting) && !document.hidden;
-      if (rafId) cancelAnimationFrame(rafId);
-      if (active) rafId = requestAnimationFrame(loop);
-    }, { threshold: 0.05 });
-    observer.observe(hero);
-
+  if (!reducedMotion) {
     document.addEventListener('visibilitychange', () => {
       if (rafId) cancelAnimationFrame(rafId);
       active = !document.hidden;
       if (active) rafId = requestAnimationFrame(loop);
     });
-  } else if (!reducedMotion) {
     rafId = requestAnimationFrame(loop);
   }
 };
