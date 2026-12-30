@@ -739,6 +739,38 @@ const initLazyFeatures = (toggleTheme) => {
     mod.toggleTerminal(actions);
   };
 
+  let hero3dLoaded = false;
+  const loadHero3D = async () => {
+    if (hero3dLoaded || !document.querySelector('#hero-3d-canvas')) return;
+    hero3dLoaded = true;
+    const mod = await import('./features/hero-3d.js');
+    mod.initHero3D(REDUCED_MOTION);
+  };
+  loadHero3D();
+
+  let pgLoaded = false;
+  const loadPlayground = async () => {
+    if (pgLoaded) return;
+    pgLoaded = true;
+    const mod = await import('./features/playground.js');
+    mod.initPlayground();
+  };
+  const pgEl = document.querySelector('#playground');
+  if (pgEl && 'IntersectionObserver' in window) {
+    const pgObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          pgObs.disconnect();
+          loadPlayground();
+        }
+      },
+      { rootMargin: '250px 0px' },
+    );
+    pgObs.observe(pgEl);
+  } else if (pgEl) {
+    loadPlayground();
+  }
+
   document.querySelector('#palette-trigger')?.addEventListener('click', triggerPalette);
   document.querySelector('#terminal-trigger')?.addEventListener('click', triggerTerminal);
 

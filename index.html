@@ -49,6 +49,7 @@
   "sameAs": [
     "https://github.com/sunnyrebel286",
     "https://www.linkedin.com/in/sani-kumar/",
+    "https://leetcode.com/u/Sani286/",
     "https://x.com/itz_sani_",
     "https://www.instagram.com/__itz_sanii_/"
   ],
@@ -94,6 +95,7 @@
 </script>
 </head>
 <body>
+<div class="entrance-bar" aria-hidden="true"></div>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav class="section-dots" aria-label="Section quick navigation">
@@ -149,6 +151,7 @@
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
+    <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
     <div class="hero-content">
       <div class="hero-meta-row">
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles</span>
@@ -189,6 +192,7 @@
       <nav class="hero-socials" aria-label="Social links">
         <a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://leetcode.com/u/Sani286/" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">↗</span></a>
         <a href="https://x.com/itz_sani_" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
         <a href="https://www.instagram.com/__itz_sanii_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
       </nav>
@@ -565,6 +569,66 @@
     </div>
   </section>
 
+  <section class="section night-section" id="playground" aria-labelledby="playground-title">
+    <div class="section-inner">
+      <div class="section-header section-header--split">
+        <div>
+          <p class="section-label"><span></span>CREATIVE PLAYGROUND</p>
+          <h2 id="playground-title">Interactive 3D &amp; visual lab</h2>
+          <p class="section-subtitle">Three original browser experiments built in vanilla Canvas without external 3D bundles. Local simulation, not production data.</p>
+        </div>
+        <span class="sample-badge">Zero-dependency WebGL/Canvas</span>
+      </div>
+      <div class="pg-tabs" role="tablist" aria-label="Creative playground experiments">
+        <button class="pg-tab is-active" id="pg-tab-particles" type="button" role="tab" aria-selected="true" aria-controls="pg-pane-particles" data-pg="particles">Particle Universe</button>
+        <button class="pg-tab" id="pg-tab-object" type="button" role="tab" aria-selected="false" aria-controls="pg-pane-object" data-pg="object">Interactive 3D Object</button>
+        <button class="pg-tab" id="pg-tab-gen" type="button" role="tab" aria-selected="false" aria-controls="pg-pane-gen" data-pg="generative">Generative Visuals</button>
+      </div>
+      <div class="pg-panel">
+        <div class="pg-pane" id="pg-pane-particles" role="tabpanel" aria-labelledby="pg-tab-particles" data-pane="particles">
+          <canvas id="pg-canvas-particles" class="pg-canvas" aria-label="Interactive mouse-responsive particle universe"></canvas>
+          <div class="pg-controls">
+            <label class="pg-slider" for="pg-density">
+              <span>Particle density</span>
+              <input id="pg-density" type="range" min="18" max="68" value="42">
+            </label>
+            <button class="button button--outline button--small" id="pg-particles-toggle" type="button">Pause</button>
+          </div>
+        </div>
+        <div class="pg-pane" id="pg-pane-object" role="tabpanel" aria-labelledby="pg-tab-object" data-pane="object" hidden>
+          <canvas id="pg-canvas-3d" class="pg-canvas" aria-label="Draggable 3D geometric object"></canvas>
+          <div class="pg-controls">
+            <label class="pg-select" for="pg-shape">
+              <span>Geometry</span>
+              <select id="pg-shape">
+                <option value="icosahedron">Icosahedron</option>
+                <option value="octahedron">Octahedron</option>
+                <option value="cube">Cube</option>
+              </select>
+            </label>
+            <label class="pg-select" for="pg-material">
+              <span>Lighting</span>
+              <select id="pg-material">
+                <option value="blue">Electric Blue</option>
+                <option value="gold">Champagne Gold</option>
+                <option value="emerald">Emerald</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="pg-pane" id="pg-pane-gen" role="tabpanel" aria-labelledby="pg-tab-gen" data-pane="generative" hidden>
+          <canvas id="pg-canvas-gen" class="pg-canvas" aria-label="Procedural harmonic visual pattern"></canvas>
+          <div class="pg-controls">
+            <label class="pg-slider" for="pg-freq">
+              <span>Harmonic frequency</span>
+              <input id="pg-freq" type="range" min="2" max="7" value="3">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section surface-section" id="projects" aria-labelledby="projects-title">
     <div class="section-inner">
       <div class="section-header">
@@ -744,6 +808,21 @@
               </div>
             </div>
           </article>
+          <article class="more-project-row">
+            <div>
+              <p class="project-kicker">WEB PROJECT</p>
+              <h4>FreshNest</h4>
+              <p>Public HTML web project available on GitHub.</p>
+            </div>
+            <div class="more-project-meta">
+              <ul class="tag-list" aria-label="FreshNest technologies">
+                <li>HTML</li>
+              </ul>
+              <div class="project-actions">
+                <a class="link-inline" href="https://github.com/sunnyrebel286/FreshNest" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -909,6 +988,7 @@
         <ul class="direct-links">
           <li><a href="https://www.linkedin.com/in/sani-kumar/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/sunnyrebel286" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://leetcode.com/u/Sani286/" target="_blank" rel="noopener noreferrer"><span>LeetCode</span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://x.com/itz_sani_" target="_blank" rel="noopener noreferrer"><span>X</span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://www.instagram.com/__itz_sanii_/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
           <li><a href="resume.html"><span>Print-ready Resume</span><span aria-hidden="true">→</span></a></li>

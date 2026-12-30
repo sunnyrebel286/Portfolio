@@ -314,7 +314,7 @@ async function testExternalLinks(required) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
-      const botGuardedHosts = /(linkedin|instagram|twitter)\.com|(^|\.|\/\/)x\.com(\/|$)/i;
+      const botGuardedHosts = /(linkedin|instagram|twitter|leetcode)\.com|(^|\.|\/\/)x\.com(\/|$)/i;
       const botGuardStatuses = new Set([401, 403, 429, 999]);
       if (botGuardStatuses.has(response.status) && botGuardedHosts.test(url)) {
         log(`    WARN ${response.status} ${url} (automated request blocked by host)`, colors.yellow);
@@ -502,6 +502,13 @@ async function runPlaywrightSmokeTest() {
 
         await page.click('#run-sim-btn');
         await page.waitForSelector('#sim-output:not([hidden])', { timeout: 5000 });
+
+        await page.locator('#playground').scrollIntoViewIfNeeded();
+        await page.waitForSelector('#pg-canvas-particles', { timeout: 5000 });
+        await page.click('#pg-tab-object');
+        await page.waitForSelector('#pg-pane-object:not([hidden])', { timeout: 5000 });
+        await page.click('#pg-tab-gen');
+        await page.waitForSelector('#pg-pane-gen:not([hidden])', { timeout: 5000 });
 
         await page.click('button[data-lightbox="typesider"]');
         await page.waitForSelector('#lightbox:not([hidden])', { timeout: 5000 });
