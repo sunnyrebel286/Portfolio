@@ -12,6 +12,15 @@ export const initSpatial3D = (reducedMotion) => {
     '.credential-card',
     '.contact-card',
     '.proof-strip',
+    '.flow-node',
+    '.timeline-item',
+    '.more-project-row',
+    '.case-meta-item',
+    '.case-section',
+    '.case-figure',
+    '.svg-diagram-wrap',
+    '.code-panel',
+    '.pg-panel',
   ].join(', ');
 
   const attachTilt = (card) => {

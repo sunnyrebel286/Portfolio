@@ -794,7 +794,8 @@ const initLazyFeatures = (toggleTheme) => {
 const registerServiceWorker = () => {
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => void 0);
+      const swUrl = new URL('../sw.js', import.meta.url).href;
+      navigator.serviceWorker.register(swUrl).catch(() => void 0);
     });
   }
 };

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'portfolio-v7';
+const CACHE_VERSION = 'portfolio-v8';
 const APP_SHELL = [
   './',
   './index.html',

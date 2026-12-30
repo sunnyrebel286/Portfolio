@@ -3334,3 +3334,55 @@ main,
     display: none;
   }
 }
+
+.hero-3d-canvas {
+  opacity: 0.88;
+}
+
+.flow-diagram,
+.timeline,
+.more-projects-list,
+.case-meta-grid,
+.case-content {
+  perspective: 1200px;
+}
+
+.case-section {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--noir-inset), var(--shadow);
+}
+
+.case-meta-item {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(226 195 145 / 20%);
+  border-radius: var(--radius-sm);
+  background: rgb(14 21 38 / 72%);
+  backdrop-filter: blur(12px);
+}
+
+.timeline-item,
+.more-project-row {
+  padding-inline: 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgb(18 28 51 / 38%);
+  border: 1px solid var(--border);
+  margin-bottom: 0.85rem;
+}
+
+:root[data-theme="light"] .timeline-item,
+:root[data-theme="light"] .more-project-row {
+  background: rgb(255 255 255 / 72%);
+}
+
+.timeline,
+.more-projects-list {
+  border-top: 0;
+}
+
+.case-hero {
+  background-color: rgb(8 12 23 / 86%);
+  backdrop-filter: blur(10px);
+}

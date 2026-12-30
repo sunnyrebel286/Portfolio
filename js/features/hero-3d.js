@@ -59,8 +59,7 @@ const rotatePoint = ([x, y, z], rx, ry) => {
 
 export const initHero3D = (reducedMotion) => {
   const canvas = document.querySelector('#hero-3d-canvas');
-  const hero = document.querySelector('#home');
-  if (!canvas || !hero) return;
+  if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
