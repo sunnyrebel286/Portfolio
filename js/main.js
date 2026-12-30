@@ -748,6 +748,10 @@ const initLazyFeatures = (toggleTheme) => {
   };
   loadHero3D();
 
+  import('./features/spatial-3d.js').then((mod) => {
+    mod.initSpatial3D(REDUCED_MOTION);
+  });
+
   let pgLoaded = false;
   const loadPlayground = async () => {
     if (pgLoaded) return;
